@@ -299,8 +299,12 @@ document.querySelectorAll('.news-link[data-project]').forEach(link => {
         setTimeout(() => {
             const btn = card.querySelector('.exp-expand-btn');
             if (btn && btn.getAttribute('aria-expanded') === 'false') btn.click();
+            // The page is still mid fade-in (scaled), so getBoundingClientRect
+            // would be off; offsetTop is layout-based and ignores transforms.
+            let top = 0;
+            for (let el = card; el; el = el.offsetParent) top += el.offsetTop;
             const navH = document.getElementById('navbar').offsetHeight;
-            window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - navH - 24, behavior: 'smooth' });
+            window.scrollTo({ top: top - navH - 24, behavior: 'smooth' });
             card.classList.remove('exp-card--flash');
             void card.offsetWidth;
             card.classList.add('exp-card--flash');

@@ -829,14 +829,8 @@ img { max-width: 100%; display: block; }
     position: absolute;
     inset: 0;
 }
-.news-link-arrow {
-    display: inline-block;
-    color: var(--accent-alt);
-    transition: transform 0.2s ease;
-}
 .news-card:hover .news-link,
 .news-link:focus-visible { color: var(--accent-alt); }
-.news-card:hover .news-link-arrow { transform: translateX(4px); }
 .news-link:focus-visible { outline: none; }
 .news-link:focus-visible::after {
     outline: 2px solid var(--accent-alt);
