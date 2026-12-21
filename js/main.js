@@ -224,6 +224,10 @@ function setupFlipCounter(el) {
         '</span></span>' +
         (suffix ? '<span class="flip-counter-suffix">' + suffix + '</span>' : '');
 
+    // Faces are absolutely positioned, so size the card for the final
+    // number's digit count (e.g. "11") or it spills over its neighbours.
+    el.querySelector('.flip-card').style.minWidth = (String(target).length * 0.62 + 0.06) + 'em';
+
     const inner = el.querySelector('.flip-card-inner');
     const front = el.querySelector('.flip-face--front');
     const back  = el.querySelector('.flip-face--back');
@@ -284,6 +288,26 @@ function closeLightbox() {
 document.querySelectorAll('.news-image img').forEach(img => {
     img.addEventListener('click', () => openLightbox(img.src, img.alt));
 });
+// News titles that point at a project: switch to the Projects tab, scroll
+// to that card, open its "Show more" and briefly highlight it.
+document.querySelectorAll('.news-link[data-project]').forEach(link => {
+    link.addEventListener('click', e => {
+        e.preventDefault();
+        const card = document.getElementById(link.dataset.project);
+        if (!card) return;
+        switchPage('projects');
+        setTimeout(() => {
+            const btn = card.querySelector('.exp-expand-btn');
+            if (btn && btn.getAttribute('aria-expanded') === 'false') btn.click();
+            const navH = document.getElementById('navbar').offsetHeight;
+            window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - navH - 24, behavior: 'smooth' });
+            card.classList.remove('exp-card--flash');
+            void card.offsetWidth;
+            card.classList.add('exp-card--flash');
+        }, 80);
+    });
+});
+
 // Project "proof" links (e.g. Chhaon's trophy) open their image in the
 // same lightbox; the href stays as a plain-link fallback without JS.
 document.querySelectorAll('.exp-project-link[data-lightbox]').forEach(link => {
