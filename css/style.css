@@ -837,6 +837,29 @@ img { max-width: 100%; display: block; }
     outline-offset: -4px;
 }
 
+/* Organization links (universities, hackathon hosts, sponsors): inherit the
+   surrounding text, show a dotted gold underline, light up on hover. The
+   z-index keeps them clickable above a news card's stretched title link. */
+.org-link {
+    position: relative;
+    z-index: 2;
+    color: inherit;
+    text-decoration: underline dotted;
+    text-decoration-color: rgba(245, 197, 24, 0.55);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.org-link:hover,
+.org-link:focus-visible {
+    color: var(--accent-alt);
+    text-decoration-style: solid;
+    text-decoration-color: var(--accent-alt);
+}
+[data-theme="light"] .org-link { text-decoration-color: rgba(150, 115, 10, 0.55); }
+.hero-uni-highlight .org-link { text-decoration-color: rgba(245, 197, 24, 0.4); }
+.news-card:hover .news-org-sub .org-link { color: inherit; }
+.news-card:hover .news-org-sub .org-link:hover { color: var(--accent-alt); }
+
 /* Brief gold pulse on a project card reached from a News link */
 .exp-card--flash { animation: expCardFlash 1.8s ease-out; }
 @keyframes expCardFlash {
