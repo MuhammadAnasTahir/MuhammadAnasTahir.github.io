@@ -1293,6 +1293,15 @@ img { max-width: 100%; display: block; }
     object-position: top center;
 }
 
+/* Letter tile: stand-in until a project has its own logo */
+.exp-logo--letter {
+    width: 52px;
+    color: var(--accent-alt);
+    font-family: 'Merriweather', serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+}
+
 /* Wide variant: matches Franchable's natural wordmark proportions (220x93),
    so a square logo (e.g. Systems Limited) renders at the same tile
    footprint instead of shrinking to a plain square. */

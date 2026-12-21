@@ -284,6 +284,14 @@ function closeLightbox() {
 document.querySelectorAll('.news-image img').forEach(img => {
     img.addEventListener('click', () => openLightbox(img.src, img.alt));
 });
+// Project "proof" links (e.g. Chhaon's trophy) open their image in the
+// same lightbox; the href stays as a plain-link fallback without JS.
+document.querySelectorAll('.exp-project-link[data-lightbox]').forEach(link => {
+    link.addEventListener('click', e => {
+        e.preventDefault();
+        openLightbox(link.getAttribute('href'), link.getAttribute('aria-label'));
+    });
+});
 lightboxClose.addEventListener('click', closeLightbox);
 lightbox.addEventListener('click', e => {
     if (e.target === lightbox) closeLightbox();
