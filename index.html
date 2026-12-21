@@ -199,26 +199,32 @@
                 <h2 class="exp-group-title">Academic Research</h2>
                 <div class="exp-grid">
 
-                    <div class="card exp-card">
+                    <div class="card exp-card" data-collapse-all>
                         <div class="exp-heading">
-                            <h3>Large Language Models for Algorithm Design</h3>
+                            <h3>Large Language Models for Algorithm Design (LLM4AD)</h3>
                         </div>
                         <p class="exp-supervisor">Supervisor: Dr. Mustafa Misir, Associate Professor of Data &amp; Computational Science at Duke Kunshan University (DKU).</p>
+                        <p class="exp-paper">Jinghong Cui<sup>&dagger;</sup>, <strong>Muhammad Anas Tahir</strong><sup>&dagger;</sup>, Mohamed Ali Lahrichi and Mustafa Misir. &ldquo;Beyond Single Solvers: LLM-Generated Heuristic Portfolios for Algorithm Selection in Online Bin Packing.&rdquo; <em>EvoCOP 2027 (EvoStar)</em>, under review. <span class="exp-paper-note"><sup>&dagger;</sup>Equal contribution.</span></p>
                         <div class="exp-body">
                             <ul>
-                                <li>Conducted research on LLM-driven automated heuristic design for the Online Bin Packing Problem, benchmarking 9 evolutionary methods including EoH, MEoH, FunSearch, ReEvo, EoH-S, and (1+1)-EPS across 128 Weibull-distributed training instances and 50 test instances on a university HPC cluster.</li>
-                                <li>Implemented and ran experiments within a unified Python framework, enabling systematic comparison of LLM roles across generation, prediction, and optimization on the same algorithmic tasks.</li>
-                                <li>Implemented instance-specific heuristic selection by characterizing problem instances through Weibull shape and scale parameters, with the goal of automatically selecting the best-performing heuristic per instance.</li>
-                                <li>Benchmarked LLM-guided search against standard baselines across multiple problem instances, measuring solution quality and convergence to isolate where language models added value.</li>
+                                <li>Co-led a study on turning LLM-generated heuristics into algorithm portfolios, so a selector can pick the best heuristic for each problem instance in Online Bin Packing, using only small open-weight models (7&ndash;14B) run locally.</li>
+                                <li>Benchmarked 9 LLM-driven heuristic-design methods (including EoH, ReEvo, FunSearch and EoH-S) across 3 open-weight LLMs in 27 runs on a GPU cluster, identifying ReEvo with Qwen2.5-Coder-14B as the single best solver.</li>
+                                <li>Built global and cluster-specific heuristic portfolios by grouping instances on 28 statistical features with k-means, and showed that a complementarity rule gets over 3&times; more oracle improvement from the same run with no extra LLM calls.</li>
+                                <li>Trained Random Forest and pairwise selectors and a nearest-centroid router; on larger unseen test instances, routing cut the mean optimality gap by 45% against a single fixed heuristic, and the pairwise selector fully matched the oracle on a 4-heuristic portfolio.</li>
                             </ul>
                         </div>
                         <div class="exp-tags-block">
                             <div class="exp-tags">
                                 <span class="exp-tag">Python</span>
-                                <span class="exp-tag">Online Bin Packing</span>
+                                <span class="exp-tag">Large Language Models</span>
                                 <span class="exp-tag">Automated Heuristic Design</span>
+                                <span class="exp-tag">Algorithm Selection</span>
                                 <span class="exp-tag">Evolutionary Algorithms</span>
-                                <span class="exp-tag">HPC Cluster Management</span>
+                                <span class="exp-tag">scikit-learn</span>
+                                <span class="exp-tag">Random Forests</span>
+                                <span class="exp-tag">k-means Clustering</span>
+                                <span class="exp-tag">llama.cpp</span>
+                                <span class="exp-tag">HPC (SLURM, GPU)</span>
                             </div>
                         </div>
                     </div>

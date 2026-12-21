@@ -1403,6 +1403,26 @@ img { max-width: 100%; display: block; }
     margin-bottom: 16px;
 }
 
+/* Paper citation on a research card: always visible, bullets sit behind
+   "Show more" (see data-collapse-all in main.js) */
+.exp-paper {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-left: 3px solid var(--accent-alt);
+    background: rgba(245, 197, 24, 0.06);
+    border-radius: 0 8px 8px 0;
+}
+.exp-paper strong { color: var(--accent-alt); font-weight: 700; }
+.exp-paper em { font-style: italic; }
+.exp-paper sup { font-size: 0.7em; }
+.exp-paper-note { color: var(--text-muted); font-size: 0.8rem; white-space: nowrap; }
+[data-theme="light"] .exp-paper { background: rgba(150, 115, 10, 0.06); }
+.exp-more-content__inner > ul { display: flex; flex-direction: column; gap: 8px; }
+
 /* ═══════════════════════════════════════
    MORE PAGE — "Technical Arsenal"
 ═══════════════════════════════════════ */

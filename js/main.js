@@ -160,7 +160,10 @@ document.querySelectorAll('.exp-card').forEach(card => {
     const ul = body.querySelector('ul');
     if (!ul) return;
     const items = [...ul.querySelectorAll(':scope > li')];
-    if (items.length <= 1) return;
+    // data-collapse-all: hide every bullet while collapsed (e.g. a research
+    // card whose paper citation is the always-visible summary).
+    const collapseAll = card.hasAttribute('data-collapse-all');
+    if (items.length <= (collapseAll ? 0 : 1)) return;
 
     const tagsBlock = card.querySelector('.exp-tags-block');
     const pillsRow  = tagsBlock ? tagsBlock.querySelector('.exp-tags') : null;
@@ -184,7 +187,10 @@ document.querySelectorAll('.exp-card').forEach(card => {
     inner.className = 'exp-more-content__inner';
     wrap.appendChild(inner);
 
-    items.slice(1).forEach(li => inner.appendChild(li));
+    // Collapse-all cards move the whole list (so the bullets keep their
+    // <ul> styling); others keep bullet 1 and move the rest.
+    if (collapseAll) inner.appendChild(ul);
+    else items.slice(1).forEach(li => inner.appendChild(li));
     if (tagsBlock) inner.appendChild(tagsBlock);
 
     (preview || body).insertAdjacentElement('afterend', wrap);
