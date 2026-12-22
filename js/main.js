@@ -2,6 +2,7 @@
    THEME TOGGLE
 ═══════════════════════════════════════ */
 
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const html        = document.documentElement;
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon   = document.getElementById('themeIcon');
@@ -21,11 +22,33 @@ const savedTheme = localStorage.getItem('theme') || 'dark';
 html.setAttribute('data-theme', savedTheme);
 setThemeIcon(savedTheme);
 
+function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    setThemeIcon(theme);
+    if (window.repaintPack) window.repaintPack();
+    syncThemeColor();
+}
+// Browser toolbar on phones matches the page
+function syncThemeColor() {
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(html).getPropertyValue('--bg').trim();
+}
+syncThemeColor();
+
+// The new theme opens out from the button that was pressed
 themeToggle.addEventListener('click', () => {
     const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    setThemeIcon(next);
+    if (!document.startViewTransition || reduceMotion.matches) { applyTheme(next); return; }
+
+    const r = themeToggle.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => applyTheme(next)).ready.then(() => {
+        html.animate(
+            { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+            { duration: 650, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+    }).catch(() => {});   // skipped (e.g. double click): the theme is applied either way
 });
 
 
@@ -37,8 +60,15 @@ const hamburger  = document.getElementById('hamburger');
 const navLinksEl = document.getElementById('navLinks');
 
 hamburger.addEventListener('click', () => {
-    navLinksEl.classList.toggle('open');
-    hamburger.classList.toggle('open');
+    setMenu(!navLinksEl.classList.contains('open'));
+});
+function setMenu(open) {
+    navLinksEl.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+}
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinksEl.classList.contains('open')) { setMenu(false); hamburger.focus(); }
 });
 
 
@@ -50,11 +80,32 @@ const navLinkEls   = document.querySelectorAll('.nav-link[data-page]');
 const pageSections = document.querySelectorAll('.page-section');
 const navBrandEl   = document.querySelector('.nav-brand');
 
+const pageOrder    = [...navLinkEls].map(l => l.dataset.page);
+
+// Marker under the nav that slides to whichever tab is active
+const navMarker = document.createElement('li');
+navMarker.className = 'nav-marker';
+navMarker.setAttribute('role', 'presentation');
+navLinksEl.appendChild(navMarker);
+function moveMarker() {
+    const link = navLinksEl.querySelector('.nav-link.active');
+    if (!link) return;
+    const pad = parseFloat(getComputedStyle(link).paddingLeft);
+    navMarker.style.setProperty('--mx', link.parentElement.offsetLeft + pad + 'px');
+    navMarker.style.setProperty('--mw', link.offsetWidth - pad * 2);
+}
+new ResizeObserver(moveMarker).observe(navLinksEl);
+
 function switchPage(pageId) {
+    // The new tab enters from the side it sits on in the nav
+    const from = document.querySelector('.page-section.active');
+    const step = pageOrder.indexOf(pageId) - pageOrder.indexOf(from ? from.id.replace('page-', '') : pageId);
+    html.style.setProperty('--dir', Math.sign(step));
+
     // Hide all pages and reset animation state
     pageSections.forEach(p => p.classList.remove('active', 'page-visible'));
 
-    // Show target page, then trigger blur-fade on next frame so transition fires
+    // Show target page, then slide it in on the next frame so the transition fires
     const target = document.getElementById('page-' + pageId);
     if (target) {
         target.classList.add('active');
@@ -69,26 +120,23 @@ function switchPage(pageId) {
     // one that's showing — which is exactly what just happened above.
     if (typeof equalizeCardHeights === 'function') equalizeCardHeights();
 
-    // Replay the hero stat flip-counters every time we land back on Home.
-    // (The news-card fly-in doesn't need a JS hook — it's a plain CSS
-    // animation that already restarts on its own whenever this page-section
-    // goes display:none -> block, same as the .hero-fade elements.)
-    if (pageId === 'home' && typeof initHeroStatCounters === 'function') initHeroStatCounters();
+    // Count the hero stats up again every time we land back on Home.
+    if (pageId === 'home') countHeroStats();
 
     // Highlight active nav link
-    navLinkEls.forEach(l => l.classList.remove('active'));
+    navLinkEls.forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
     const matchingLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
-    if (matchingLink) matchingLink.classList.add('active');
+    if (matchingLink) { matchingLink.classList.add('active'); matchingLink.setAttribute('aria-current', 'page'); }
+    moveMarker();
 
     // Hide the nav brand on Home — the hero already shows the full name
     if (navBrandEl) navBrandEl.classList.toggle('nav-brand--hidden', pageId === 'home');
 
     // Close mobile menu
-    navLinksEl.classList.remove('open');
-    hamburger.classList.remove('open');
+    setMenu(false);
 
     // Jump to top
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 if (navBrandEl) {
@@ -113,15 +161,14 @@ requestAnimationFrame(() => {
 
 
 /* ═══════════════════════════════════════
-   NAVBAR SHADOW ON SCROLL
+   NAVBAR: clear at the top of the page, solid once content is under it
 ═══════════════════════════════════════ */
 
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    navbar.style.boxShadow = window.scrollY > 40
-        ? '0 2px 24px rgba(0,0,0,0.4)'
-        : 'none';
-}, { passive: true });
+const topSentinel = document.createElement('div');
+topSentinel.style.cssText = 'position:absolute;top:0;height:16px;width:1px;pointer-events:none';
+document.body.prepend(topSentinel);
+new IntersectionObserver(([e]) => navbar.classList.toggle('scrolled', !e.isIntersecting)).observe(topSentinel);
 
 
 /* ═══════════════════════════════════════
@@ -193,6 +240,9 @@ document.querySelectorAll('.exp-card').forEach(card => {
     else items.slice(1).forEach(li => inner.appendChild(li));
     if (tagsBlock) inner.appendChild(tagsBlock);
 
+    // Index the revealed lines so CSS can bring them in one after another
+    (collapseAll ? items : [...inner.children]).forEach((el, i) => el.style.setProperty('--i', i + 1));
+
     (preview || body).insertAdjacentElement('afterend', wrap);
 
     const btn = document.createElement('button');
@@ -216,59 +266,28 @@ document.querySelectorAll('.exp-card').forEach(card => {
 
 
 /* ═══════════════════════════════════════
-   HERO STAT COUNTERS — flip-calendar digits
+   HERO STAT COUNTERS: the real numbers are in the HTML; this only counts
+   up to them.
 ═══════════════════════════════════════ */
 
-function setupFlipCounter(el) {
-    const target = parseInt(el.dataset.count, 10) || 0;
-    const suffix = el.dataset.suffix || '';
+let statFrame = 0;
+function countHeroStats() {
+    const stats = [...document.querySelectorAll('.hero-stat-number')];
+    const show = p => stats.forEach(el => {
+        el.textContent = Math.round(el.dataset.count * p) + (el.dataset.suffix || '');
+    });
+    cancelAnimationFrame(statFrame);
+    if (reduceMotion.matches || document.hidden) { show(1); return; }
 
-    el.innerHTML =
-        '<span class="flip-card"><span class="flip-card-inner">' +
-            '<span class="flip-face flip-face--front">0</span>' +
-            '<span class="flip-face flip-face--back">0</span>' +
-        '</span></span>' +
-        (suffix ? '<span class="flip-counter-suffix">' + suffix + '</span>' : '');
-
-    // Faces are absolutely positioned, so size the card for the final
-    // number's digit count (e.g. "11") or it spills over its neighbours.
-    el.querySelector('.flip-card').style.minWidth = (String(target).length * 0.62 + 0.06) + 'em';
-
-    const inner = el.querySelector('.flip-card-inner');
-    const front = el.querySelector('.flip-face--front');
-    const back  = el.querySelector('.flip-face--back');
-
-    let current = 0;
-
-    function flipStep() {
-        if (current >= target) return;
-        const next = current + 1;
-        back.textContent = next;
-        inner.classList.add('flipping');
-
-        inner.addEventListener('transitionend', function onEnd() {
-            inner.removeEventListener('transitionend', onEnd);
-            // Snap the card back to its resting rotation instantly (no
-            // transition), now showing "next" on the front face, so the
-            // following flip has somewhere fresh to animate from.
-            inner.classList.add('no-transition');
-            inner.classList.remove('flipping');
-            front.textContent = next;
-            inner.offsetHeight; // force reflow before re-enabling the transition
-            inner.classList.remove('no-transition');
-            current = next;
-            if (current < target) setTimeout(flipStep, 120);
-        }, { once: true });
-    }
-
-    setTimeout(flipStep, 350);
+    const start = performance.now() + 450;
+    const tick = t => {
+        const p = Math.max(0, Math.min(1, (t - start) / 1100));
+        show(1 - Math.pow(1 - p, 3));
+        if (p < 1) statFrame = requestAnimationFrame(tick);
+    };
+    statFrame = requestAnimationFrame(tick);
 }
-
-function initHeroStatCounters() {
-    document.querySelectorAll('.hero-stat-number').forEach(setupFlipCounter);
-}
-
-initHeroStatCounters();
+countHeroStats();
 
 
 /* ═══════════════════════════════════════
@@ -279,20 +298,28 @@ const lightbox      = document.getElementById('lightbox');
 const lightboxImg    = document.getElementById('lightboxImg');
 const lightboxClose  = document.getElementById('lightboxClose');
 
+let lightboxOpener = null;
 function openLightbox(src, alt) {
+    lightboxOpener = document.activeElement;
     lightboxImg.src = src;
     lightboxImg.alt = alt;
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+    lightboxClose.focus({ preventScroll: true });
 }
 function closeLightbox() {
     lightbox.classList.remove('open');
     document.body.style.overflow = '';
-    lightboxImg.src = '';
+    if (lightboxOpener) lightboxOpener.focus({ preventScroll: true });
 }
 
 document.querySelectorAll('.news-image img').forEach(img => {
     img.addEventListener('click', () => openLightbox(img.src, img.alt));
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img.src, img.alt); }
+    });
 });
 // News titles that point at a project: switch to the Projects tab, scroll
 // to that card, open its "Show more" and briefly highlight it.
@@ -305,7 +332,7 @@ document.querySelectorAll('.news-link[data-project]').forEach(link => {
         setTimeout(() => {
             const btn = card.querySelector('.exp-expand-btn');
             if (btn && btn.getAttribute('aria-expanded') === 'false') btn.click();
-            // The page is still mid fade-in (scaled), so getBoundingClientRect
+            // The page is still sliding in, so getBoundingClientRect
             // would be off; offsetTop is layout-based and ignores transforms.
             let top = 0;
             for (let el = card; el; el = el.offsetParent) top += el.offsetTop;
@@ -408,8 +435,11 @@ function equalizeCardHeights() {
     document.querySelectorAll('.exp-grid').forEach(grid => {
         const cards = [...grid.querySelectorAll(':scope > .exp-card')];
         for (let i = 0; i + 1 < cards.length; i += 2) {
-            cards[i].style.minHeight = '';
-            cards[i + 1].style.minHeight = '';
+            [cards[i], cards[i + 1]].forEach(c => {
+                c.style.minHeight = '';
+                const head = c.querySelector('.tile-head');
+                if (head) head.style.minHeight = '';
+            });
         }
     });
     document.querySelectorAll('.exp-grid').forEach(grid => {
@@ -423,6 +453,9 @@ function equalizeCardHeights() {
 
         const cards = [...grid.querySelectorAll(':scope > .exp-card')];
         for (let i = 0; i + 1 < cards.length; i += 2) {
+            const heads = [cards[i], cards[i + 1]].map(c => c.querySelector('.tile-head')).filter(Boolean);
+            const headH = Math.max(0, ...heads.map(x => x.offsetHeight));
+            heads.forEach(x => { x.style.minHeight = headH + 'px'; });
             const h = Math.max(cards[i].offsetHeight, cards[i + 1].offsetHeight);
             cards[i].style.minHeight = h + 'px';
             cards[i + 1].style.minHeight = h + 'px';
@@ -438,4 +471,12 @@ if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(equalizeCardHeights);
 }
 window.addEventListener('load', equalizeCardHeights);
+
+// Column count and text wrapping both change with the window's width
+let lastWidth = innerWidth;
+window.addEventListener('resize', () => {
+    if (innerWidth === lastWidth) return;   // mobile address bar, not a real resize
+    lastWidth = innerWidth;
+    equalizeCardHeights();
+});
 
