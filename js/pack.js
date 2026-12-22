@@ -8,9 +8,7 @@
    up again while the pointer moves over the hero. Clicking sends in an item.
 ═══════════════════════════════════════ */
 
-(() => {
-    const canvas = document.getElementById('heroPack');
-    if (!canvas || !canvas.getContext) return;
+function createPack(canvas, { tokens, bin, live }) {
     const ctx = canvas.getContext('2d');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -38,13 +36,13 @@
         const get = n => css.getPropertyValue(n).trim();
         const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
         colors = {
-            tints: ['--pack-1', '--pack-2', '--pack-3', '--pack-4'].map(n => rgb(get(n))),
-            fresh: rgb(get('--pack-new')),
-            bin: get('--pack-bin')
+            tints: [1, 2, 3, 4].map(n => rgb(get(`--${tokens}-${n}`))),
+            fresh: rgb(get(`--${tokens}-new`)),
+            bin: bin ? get(bin) : null
         };
     }
 
-    function place(size, at) {
+    function place(size, at, glow = true) {
         let best = null, room = Infinity;
         for (const bin of bins) {
             const left = 1 - used(bin) - size;
@@ -57,21 +55,17 @@
             best.items = [];
             at += SHIP * 0.55;   // the item waits for the bin to clear
         }
-        best.items.push({ size, at, tint: Math.min(3, Math.floor((size - 0.1) / 0.09)) });
+        best.items.push({ size, at, glow, tint: Math.min(3, Math.floor((size - 0.1) / 0.09)) });
     }
 
     function build() {
         const n = Math.max(5, Math.round(W / 84));
         colW = (W - GAP * (n - 1)) / n;
         bins = Array.from({ length: n }, () => ({ items: [], leaving: null, leftAt: 0 }));
-        // Open on a busy floor: fill about two thirds of the space
-        const t0 = still.matches ? -1e6 : now() + 150;
+        // Open on a busy floor: keep packing until every bin is in use
+        const t0 = still.matches || !live ? -1e6 : now() + 150;
         let i = 0;
-        while (bins.reduce((s, b) => s + used(b), 0) < n * 0.68) {
-            const size = itemSize();
-            if (!bins.some(b => used(b) + size <= 1)) break;
-            place(size, t0 + i++ * 42);
-        }
+        while (bins.some(b => !b.items.length)) place(itemSize(), t0 + i++ * 26, false);
         // Best Fit fills in order, so shuffle which bin stands where
         for (let k = bins.length - 1; k > 0; k--) {
             const j = Math.floor(Math.random() * (k + 1));
@@ -96,8 +90,7 @@
 
         bins.forEach((bin, i) => {
             const x = i * (colW + GAP);
-            ctx.fillStyle = colors.bin;
-            ctx.fillRect(x, 0, colW, H);
+            if (colors.bin) { ctx.fillStyle = colors.bin; ctx.fillRect(x, 0, colW, H); }
 
             if (bin.leaving) {
                 const p = clamp((t - bin.leftAt) / SHIP);
@@ -115,11 +108,11 @@
                 const h = it.size * H;
                 floor -= h;
                 const p = clamp((t - it.at) / DROP);
-                const age = clamp((t - it.at - DROP) / GLOW);
+                const age = it.glow ? clamp((t - it.at - DROP) / GLOW) : p;
                 if (age < 1) moving = true;
                 if (p === 0) continue;
                 const y = -h + (floor + h) * easeOut(p);
-                const c = colors.tints[it.tint].map((v, k) => v + (colors.fresh[k] - v) * (1 - age));
+                const c = colors.tints[it.tint].map((v, k) => v + (colors.fresh[k] - v) * (it.glow ? 1 - age : 0));
                 block(x, y, colW, h - GAP, c);
             }
         });
@@ -152,15 +145,37 @@
 
     readColors();
     new ResizeObserver(resize).observe(canvas);
-    new IntersectionObserver(([e]) => {
-        onScreen = e.isIntersecting;
-        if (onScreen) { wake(); request(); } else stop();
-    }).observe(canvas);
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else request(); });
     still.addEventListener('change', stop);
-    document.getElementById('hero').addEventListener('pointermove', wake, { passive: true });
-    canvas.addEventListener('pointerdown', () => { if (!still.matches) { arrive(); wake(); } });
 
-    // main.js calls this when the theme flips, so colours change in step
-    window.repaintPack = () => { readColors(); cancelAnimationFrame(raf); draw(); };
+    return {
+        arrive, wake,
+        see(visible) { onScreen = visible; if (visible) { if (live) wake(); request(); } else stop(); },
+        repaint() { readColors(); cancelAnimationFrame(raf); draw(); }
+    };
+}
+
+(() => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const root = document.documentElement;
+    const heroEl = document.getElementById('hero');
+    const heroCanvas = document.getElementById('heroPack');
+
+    const hero = createPack(heroCanvas, { tokens: 'pack', bin: '--pack-bin', live: true });
+    const wall = createPack(document.getElementById('sitePack'), { tokens: 'wall', live: false });
+
+    new IntersectionObserver(([e]) => hero.see(e.isIntersecting)).observe(heroCanvas);
+    // The hero has its own blocks, so the wall waits until it is mostly gone
+    // (a hidden tab reports ratio 0, so other tabs always show it).
+    new IntersectionObserver(([e]) => root.classList.toggle('wall-on', e.intersectionRatio < 0.3), { threshold: [0, 0.3] }).observe(heroEl);
+    heroEl.addEventListener('pointermove', hero.wake, { passive: true });
+    heroCanvas.addEventListener('pointerdown', () => { if (!still.matches) { hero.arrive(); hero.wake(); } });
+
+    // Called by main.js: recolour with the theme, and drop a few blocks into
+    // the wall when the tab changes
+    window.repaintPack = () => { hero.repaint(); wall.repaint(); };
+    window.stirWall = () => {
+        if (still.matches) return;
+        for (let i = 0; i < 5; i++) setTimeout(wall.arrive, i * 110);
+    };
 })();

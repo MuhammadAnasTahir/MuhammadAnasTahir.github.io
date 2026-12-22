@@ -94,7 +94,9 @@ function moveMarker() {
     navMarker.style.setProperty('--mx', link.parentElement.offsetLeft + pad + 'px');
     navMarker.style.setProperty('--mw', link.offsetWidth - pad * 2);
 }
-new ResizeObserver(moveMarker).observe(navLinksEl);
+const markerSizes = new ResizeObserver(moveMarker);
+markerSizes.observe(navLinksEl);
+navLinkEls.forEach(l => markerSizes.observe(l));   // labels resize when the web font lands
 
 function switchPage(pageId) {
     // The new tab enters from the side it sits on in the nav
@@ -122,6 +124,8 @@ function switchPage(pageId) {
 
     // Count the hero stats up again every time we land back on Home.
     if (pageId === 'home') countHeroStats();
+
+    if (step && window.stirWall) window.stirWall();
 
     // Highlight active nav link
     navLinkEls.forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
@@ -210,12 +214,14 @@ document.querySelectorAll('.exp-card').forEach(card => {
     // data-collapse-all: hide every bullet while collapsed (e.g. a research
     // card whose paper citation is the always-visible summary).
     const collapseAll = card.hasAttribute('data-collapse-all');
-    if (items.length <= (collapseAll ? 0 : 1)) return;
+    // Full-width rows show bullets in two columns, so they keep two visible
+    const keep = collapseAll ? 0 : card.closest('.exp-records') ? 2 : 1;
+    if (items.length <= keep) return;
 
     const tagsBlock = card.querySelector('.exp-tags-block');
     const pillsRow  = tagsBlock ? tagsBlock.querySelector('.exp-tags') : null;
 
-    // Collapsed state: bullet 1 + a one-line clipped preview of the skills.
+    // Collapsed state: the first bullet(s) + a one-line clipped preview of the skills.
     // Expanded state: all bullets together, then the full skills block at
     // the very bottom. The preview is a clone (skills stay visible while
     // collapsed); the original tags-block moves into the reveal wrapper
@@ -235,9 +241,9 @@ document.querySelectorAll('.exp-card').forEach(card => {
     wrap.appendChild(inner);
 
     // Collapse-all cards move the whole list (so the bullets keep their
-    // <ul> styling); others keep bullet 1 and move the rest.
+    // <ul> styling); others move everything past the visible ones.
     if (collapseAll) inner.appendChild(ul);
-    else items.slice(1).forEach(li => inner.appendChild(li));
+    else items.slice(keep).forEach(li => inner.appendChild(li));
     if (tagsBlock) inner.appendChild(tagsBlock);
 
     // Index the revealed lines so CSS can bring them in one after another
