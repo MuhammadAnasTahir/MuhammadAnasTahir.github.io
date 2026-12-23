@@ -581,17 +581,20 @@ a, button, select { touch-action: manipulation; }
 .rec-lead {
     padding: 28px 36px;
     border-radius: var(--radius) var(--radius) 0 0;
-    background: var(--surface-2);
-    transition: background-color 0.35s, color 0.35s;
+    background: var(--block);
+    color: var(--on-block);
+    transition: background-color 0.35s;
 }
+.rec-lead :is(.exp-org-sub, .exp-supervisor, .exp-meta-item) { color: inherit; }
+.rec-lead .org-link { text-decoration-color: rgba(255, 255, 255, 0.5); }
+.rec-lead .org-link:hover { color: inherit; text-decoration-color: currentColor; }
+.rec-lead .org-link:focus-visible { outline-color: #fff; }
 .rec-lead:has(.exp-meta) { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; }
 .rec-lead .exp-supervisor { margin-top: 8px; }
 .rec-detail { display: flex; flex-direction: column; min-width: 0; padding: 30px 36px 14px; }
 
 @media (hover: hover) {
-    .exp-records .exp-card:hover .rec-lead { background: var(--block); color: var(--on-block); }
-    .exp-records .exp-card:hover .rec-lead :is(.exp-org-sub, .exp-supervisor, .exp-meta-item) { color: inherit; }
-    .exp-records .exp-card:hover .rec-lead .org-link { color: inherit; text-decoration-color: currentColor; }
+    .exp-records .exp-card:hover .rec-lead { background: var(--block-hover); }
 }
 
 .exp-meta { display: flex; flex-direction: column; gap: 8px; flex: none; }

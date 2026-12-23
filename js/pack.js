@@ -9,7 +9,7 @@
    and clicking sends in an item. Off for visitors who ask for less motion.
 ═══════════════════════════════════════ */
 
-function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak = 1 }) {
+function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak = 1, beside = 0, after = 0 }) {
     const ctx = canvas.getContext('2d');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -44,14 +44,28 @@ function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak
         };
     }
 
-    function place(size, at, glow = true) {
+    // The bins allowed to move. With `beside` set (the content column's width)
+    // that is only the ones in the margins, never those behind the cards.
+    // With `after` it is those past that share of the width, clear of the text.
+    function lively() {
+        if (after && W > 860) return bins.filter((_, i) => i * (colW + GAP) >= W * after);
+        if (!beside) return bins;
+        const edge = (W - beside) / 2;
+        const out = bins.filter((_, i) => {
+            const mid = i * (colW + GAP) + colW / 2;
+            return mid < edge || mid > W - edge;
+        });
+        return out.length ? out : [bins[0], bins[bins.length - 1]];
+    }
+
+    function place(size, at, glow = true, among = bins) {
         let best = null, room = Infinity;
-        for (const bin of bins) {
+        for (const bin of among) {
             const left = 1 - used(bin) - size;
             if (left >= 0 && left < room) { best = bin; room = left; }
         }
         if (!best) {
-            best = bins.reduce((a, b) => (used(b) > used(a) ? b : a));
+            best = among.reduce((a, b) => (used(b) > used(a) ? b : a));
             best.leaving = best.items;
             best.leftAt = at;
             best.items = [];
@@ -131,22 +145,23 @@ function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak
     const request = () => { if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(draw); };
 
     function arrive() {
-        place(itemSize(), now());
+        place(itemSize(), now(), true, lively());
         request();
     }
     function shimmer() {
-        const calm = bins.flatMap(b => b.items).filter(it => !it.shimmer && now() - it.at > DROP + GLOW);
+        const calm = lively().flatMap(b => b.items).filter(it => !it.shimmer && now() - it.at > DROP + GLOW);
         if (calm.length) calm[Math.floor(Math.random() * calm.length)].shimmer = now();
         request();
     }
-    // One small thing every second or so, at uneven gaps so it never pulses
+    // One small thing every second or so, at uneven gaps so it never pulses.
+    // Fewer blocks in play means longer gaps, so narrow margins stay calm.
     function breathe() {
         clearTimeout(idle);
         if (!onScreen || document.hidden || still.matches) return;
         idle = setTimeout(() => {
             if (++beat % 4 === 0 && !timer) arrive(); else shimmer();
             breathe();
-        }, 700 + Math.random() * 900);
+        }, (700 + Math.random() * 900) * Math.max(1, 24 / lively().flatMap(b => b.items).length));
     }
     function stop() { clearInterval(timer); clearTimeout(idle); timer = 0; }
     function wake() {
@@ -186,8 +201,8 @@ function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak
     const heroEl = document.getElementById('hero');
     const heroCanvas = document.getElementById('heroPack');
 
-    const hero = createPack(heroCanvas, { tokens: 'pack', bin: '--pack-bin', live: true });
-    const wall = createPack(document.getElementById('sitePack'), { tokens: 'wall', live: false, pace: 2.2, frame: 30, glow: 0.45 });
+    const hero = createPack(heroCanvas, { tokens: 'pack', bin: '--pack-bin', live: true, after: 0.5 });
+    const wall = createPack(document.getElementById('sitePack'), { tokens: 'wall', live: false, pace: 2.2, frame: 30, glow: 0.45, beside: 1200 });
 
     new IntersectionObserver(([e]) => hero.see(e.isIntersecting)).observe(heroCanvas);
     // The hero has its own blocks, so the wall waits until it is mostly gone
