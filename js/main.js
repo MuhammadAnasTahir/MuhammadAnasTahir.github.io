@@ -214,8 +214,7 @@ document.querySelectorAll('.exp-card').forEach(card => {
     // data-collapse-all: hide every bullet while collapsed (e.g. a research
     // card whose paper citation is the always-visible summary).
     const collapseAll = card.hasAttribute('data-collapse-all');
-    // Full-width rows show bullets in two columns, so they keep two visible
-    const keep = collapseAll ? 0 : card.closest('.exp-records') ? 2 : 1;
+    const keep = collapseAll ? 0 : 1;
     if (items.length <= keep) return;
 
     const tagsBlock = card.querySelector('.exp-tags-block');

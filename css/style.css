@@ -574,7 +574,7 @@ a, button, select { touch-action: manipulation; }
 
 /* ═══════════════════════════════════════
    RECORDS: Research and Experience. A header band says who and where; the
-   bullets sit below it in two columns, so opening a card leaves no gaps.
+   bullets run down the full width below it.
 ═══════════════════════════════════════ */
 
 .exp-records .exp-card { display: flex; flex-direction: column; }
@@ -587,16 +587,6 @@ a, button, select { touch-action: manipulation; }
 .rec-lead:has(.exp-meta) { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; }
 .rec-lead .exp-supervisor { margin-top: 8px; }
 .rec-detail { display: flex; flex-direction: column; min-width: 0; padding: 30px 36px 14px; }
-
-.exp-records :is(.exp-body ul, .exp-more-content__inner, .exp-more-content__inner > ul) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 48px;
-}
-.exp-records .exp-more-content__inner > ul { grid-column: 1 / -1; margin: 0; }
-.exp-records .exp-more-content__inner li { margin-top: 20px; }
-.exp-records .exp-more-content__inner li:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
-.exp-records .exp-more-content__inner > .exp-tags-block { grid-column: 1 / -1; margin-top: 24px; }
 
 @media (hover: hover) {
     .exp-records .exp-card:hover .rec-lead { background: var(--block); color: var(--on-block); }
@@ -664,22 +654,26 @@ a, button, select { touch-action: manipulation; }
 }
 .exp-winner-badge svg { width: 17px; height: 17px; fill: currentColor; }
 
-.exp-project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 22px; }
+/* Icons sit straight on the card. 44px touch area, pulled left so the first
+   glyph lines up with the logo above it. */
+.exp-project-links { display: flex; flex-wrap: wrap; gap: 4px; margin: auto 0 -8px -10px; padding-top: 16px; }
 .exp-project-link {
     display: grid;
     place-items: center;
     width: 44px; height: 44px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
     color: inherit;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+    opacity: 0.86;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.25s, transform 0.25s var(--ease), filter 0.7s ease;
 }
-.exp-card--winner .exp-project-link { border-color: rgba(255, 255, 255, 0.38); }
-.exp-project-link svg { width: 20px; height: 20px; fill: currentColor; }
-.exp-project-link:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
-.exp-card--winner .exp-project-link:hover { background: #fff; border-color: #fff; color: #12337f; }
+.exp-project-link svg { width: 24px; height: 24px; fill: currentColor; }
+.exp-project-link:hover { opacity: 1; transform: translateY(-2px); filter: drop-shadow(0 0 5px var(--icon-glow)); }
+/* Lights up at once on press, then fades away slowly */
+.exp-project-link:active { opacity: 1; transform: scale(0.92); filter: drop-shadow(0 0 9px var(--icon-glow)) drop-shadow(0 0 3px var(--icon-glow)); transition-duration: 0.05s; }
+.exp-tiles .exp-card { --icon-glow: rgba(148, 184, 255, 0.85); }
+.exp-tiles .exp-card--winner { --icon-glow: rgba(255, 255, 255, 0.8); }
+[data-theme="light"] .exp-tiles .exp-card:not(.exp-card--winner) { --icon-glow: rgba(31, 75, 176, 0.5); }
 .exp-card--winner .exp-project-link:focus-visible, .exp-card--winner .tile-head .org-link:focus-visible { outline-color: #fff; }
-.exp-project-link:active { transform: scale(0.94); }
 
 /* Landing on a card from a News link */
 .exp-card--flash::after {
@@ -774,8 +768,8 @@ a, button, select { touch-action: manipulation; }
 ═══════════════════════════════════════ */
 
 .footer { border-top: 1px solid var(--line); padding: 32px 0; }
-.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
-.footer-contact { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.footer-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; }
 .footer-link { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 600; color: var(--text); transition: color 0.2s; }
 .footer-link:hover { color: var(--accent); }
 .footer-icon { width: 18px; height: 18px; fill: currentColor; }
@@ -877,9 +871,6 @@ a, button, select { touch-action: manipulation; }
     .news-image { height: auto; aspect-ratio: 4 / 3; }
     .news-image.news-image--logo { aspect-ratio: auto; }
     #about .container, .exp-tiles, .more-grid { grid-template-columns: 1fr; }
-    .exp-records :is(.exp-body ul, .exp-more-content__inner, .exp-more-content__inner > ul) { grid-template-columns: 1fr; }
-    .exp-records .exp-body ul { row-gap: 14px; }
-    .exp-records .exp-more-content__inner li { margin-top: 14px; }
     .rec-lead:has(.exp-meta) { flex-direction: column; align-items: flex-start; }
     .more-sidebar .more-tile:first-child { grid-column: auto; grid-row: auto; padding: 32px 24px; }
     .more-tile { padding: 0 24px 32px; }
@@ -903,8 +894,7 @@ a, button, select { touch-action: manipulation; }
     .theme-toggle { width: 40px; }
     .hamburger { width: 34px; padding: 0 4px; }
     .exp-card-top:has(.exp-logo--wide) { flex-direction: column; }
-    .footer-inner { flex-direction: column; align-items: flex-start; }
-    .footer-contact { flex-direction: column; }
+    .footer-contact { flex-direction: column; align-items: center; }
 }
 
 

@@ -4,23 +4,25 @@
    before the next one is seen. Each goes to the fullest bin it still fits
    in, the classic Best Fit rule that the LLM4AD paper is measured against.
    When nothing fits, the fullest bin is shipped out and a fresh one opens.
-   Arrivals settle after a few seconds so the page is calm to read, and pick
-   up again while the pointer moves over the hero. Clicking sends in an item.
+   Left alone it idles: now and then a block brightens and dims again, or a
+   new one drifts in. The hero gets busier while the pointer moves over it,
+   and clicking sends in an item. Off for visitors who ask for less motion.
 ═══════════════════════════════════════ */
 
-function createPack(canvas, { tokens, bin, live }) {
+function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak = 1 }) {
     const ctx = canvas.getContext('2d');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
 
     const GAP = 6;           // px between items and between bins
-    const DROP = 620;        // ms for an item to fall into place
-    const SHIP = 700;        // ms for a full bin to leave
-    const GLOW = 1500;       // ms before a new item settles to its own tint
+    const DROP = 620 * pace;   // ms for an item to fall into place
+    const SHIP = 700 * pace;   // ms for a full bin to leave
+    const GLOW = 1500 * pace;  // ms before a new item settles to its own tint
     const EVERY = 2200;      // ms between arrivals
-    const AWAKE = 5000;      // ms of arrivals after load or the last movement
+    const AWAKE = 5000;      // ms of quicker arrivals after load or the last movement
+    const SHIMMER = 3600;    // ms for a block to brighten and dim again
 
     let W = 0, H = 0, colW = 0, bins = [], colors = null;
-    let raf = 0, timer = 0, onScreen = true, awakeUntil = 0;
+    let raf = 0, timer = 0, idle = 0, beat = 0, lastDraw = 0, onScreen = live, awakeUntil = 0;
 
     const now = () => performance.now();
     const clamp = t => Math.max(0, Math.min(1, t));
@@ -85,6 +87,8 @@ function createPack(canvas, { tokens, bin, live }) {
     function draw() {
         raf = 0;
         const t = now();
+        if (t - lastDraw < frame) { request(); return; }
+        lastDraw = t;
         let moving = false;
         ctx.clearRect(0, 0, W, H);
 
@@ -112,7 +116,13 @@ function createPack(canvas, { tokens, bin, live }) {
                 if (age < 1) moving = true;
                 if (p === 0) continue;
                 const y = -h + (floor + h) * easeOut(p);
-                const c = colors.tints[it.tint].map((v, k) => v + (colors.fresh[k] - v) * (it.glow ? 1 - age : 0));
+                let lit = it.glow ? (1 - age) * peak : 0;
+                if (it.shimmer) {
+                    const q = (t - it.shimmer) / SHIMMER;
+                    if (q >= 1) it.shimmer = 0;
+                    else { lit = Math.max(lit, 0.42 * Math.sin(Math.PI * q) ** 2); moving = true; }
+                }
+                const c = colors.tints[it.tint].map((v, k) => v + (colors.fresh[k] - v) * lit);
                 block(x, y, colW, h - GAP, c);
             }
         });
@@ -124,11 +134,25 @@ function createPack(canvas, { tokens, bin, live }) {
         place(itemSize(), now());
         request();
     }
-    function stop() { clearInterval(timer); timer = 0; }
+    function shimmer() {
+        const calm = bins.flatMap(b => b.items).filter(it => !it.shimmer && now() - it.at > DROP + GLOW);
+        if (calm.length) calm[Math.floor(Math.random() * calm.length)].shimmer = now();
+        request();
+    }
+    // One small thing every second or so, at uneven gaps so it never pulses
+    function breathe() {
+        clearTimeout(idle);
+        if (!onScreen || document.hidden || still.matches) return;
+        idle = setTimeout(() => {
+            if (++beat % 4 === 0 && !timer) arrive(); else shimmer();
+            breathe();
+        }, 700 + Math.random() * 900);
+    }
+    function stop() { clearInterval(timer); clearTimeout(idle); timer = 0; }
     function wake() {
         awakeUntil = now() + AWAKE;
         if (timer || !onScreen || document.hidden || still.matches) return;
-        timer = setInterval(() => { if (now() > awakeUntil) stop(); else arrive(); }, EVERY);
+        timer = setInterval(() => { if (now() > awakeUntil) { clearInterval(timer); timer = 0; } else arrive(); }, EVERY);
     }
 
     function resize() {
@@ -140,18 +164,19 @@ function createPack(canvas, { tokens, bin, live }) {
         canvas.width = W * dpr; canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         if (rebuild) build();
+        lastDraw = 0;
         draw();
     }
 
     readColors();
     new ResizeObserver(resize).observe(canvas);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else request(); });
-    still.addEventListener('change', stop);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else { request(); breathe(); } });
+    still.addEventListener('change', () => { stop(); breathe(); });
 
     return {
         arrive, wake,
-        see(visible) { onScreen = visible; if (visible) { if (live) wake(); request(); } else stop(); },
-        repaint() { readColors(); cancelAnimationFrame(raf); draw(); }
+        see(visible) { onScreen = visible; if (visible) { if (live) wake(); request(); breathe(); } else stop(); },
+        repaint() { readColors(); cancelAnimationFrame(raf); lastDraw = 0; draw(); }
     };
 }
 
@@ -162,12 +187,16 @@ function createPack(canvas, { tokens, bin, live }) {
     const heroCanvas = document.getElementById('heroPack');
 
     const hero = createPack(heroCanvas, { tokens: 'pack', bin: '--pack-bin', live: true });
-    const wall = createPack(document.getElementById('sitePack'), { tokens: 'wall', live: false });
+    const wall = createPack(document.getElementById('sitePack'), { tokens: 'wall', live: false, pace: 2.2, frame: 30, glow: 0.45 });
 
     new IntersectionObserver(([e]) => hero.see(e.isIntersecting)).observe(heroCanvas);
     // The hero has its own blocks, so the wall waits until it is mostly gone
     // (a hidden tab reports ratio 0, so other tabs always show it).
-    new IntersectionObserver(([e]) => root.classList.toggle('wall-on', e.intersectionRatio < 0.3), { threshold: [0, 0.3] }).observe(heroEl);
+    new IntersectionObserver(([e]) => {
+        const on = e.intersectionRatio < 0.3;
+        root.classList.toggle('wall-on', on);
+        wall.see(on);
+    }, { threshold: [0, 0.3] }).observe(heroEl);
     heroEl.addEventListener('pointermove', hero.wake, { passive: true });
     heroCanvas.addEventListener('pointerdown', () => { if (!still.matches) { hero.arrive(); hero.wake(); } });
 
@@ -176,6 +205,6 @@ function createPack(canvas, { tokens, bin, live }) {
     window.repaintPack = () => { hero.repaint(); wall.repaint(); };
     window.stirWall = () => {
         if (still.matches) return;
-        for (let i = 0; i < 5; i++) setTimeout(wall.arrive, i * 110);
+        for (let i = 0; i < 4; i++) setTimeout(wall.arrive, 120 + i * 260);
     };
 })();
