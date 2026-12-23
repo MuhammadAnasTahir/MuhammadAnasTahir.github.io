@@ -73,16 +73,14 @@ document.addEventListener('keydown', e => {
 
 
 /* ═══════════════════════════════════════
-   SPA PAGE NAVIGATION
+   SECTIONS: one scrolling page, and a menu that keeps up with it
 ═══════════════════════════════════════ */
 
 const navLinkEls   = document.querySelectorAll('.nav-link[data-page]');
 const pageSections = document.querySelectorAll('.page-section');
 const navBrandEl   = document.querySelector('.nav-brand');
 
-const pageOrder    = [...navLinkEls].map(l => l.dataset.page);
-
-// Marker under the nav that slides to whichever tab is active
+// Marker under the nav that slides to whichever section is on screen
 const navMarker = document.createElement('li');
 navMarker.className = 'nav-marker';
 navMarker.setAttribute('role', 'presentation');
@@ -98,54 +96,61 @@ const markerSizes = new ResizeObserver(moveMarker);
 markerSizes.observe(navLinksEl);
 navLinkEls.forEach(l => markerSizes.observe(l));   // labels resize when the web font lands
 
-function switchPage(pageId) {
-    // The new tab enters from the side it sits on in the nav
-    const from = document.querySelector('.page-section.active');
-    const step = pageOrder.indexOf(pageId) - pageOrder.indexOf(from ? from.id.replace('page-', '') : pageId);
-    html.style.setProperty('--dir', Math.sign(step));
-
-    // Hide all pages and reset animation state
-    pageSections.forEach(p => p.classList.remove('active', 'page-visible'));
-
-    // Show target page, then slide it in on the next frame so the transition fires
-    const target = document.getElementById('page-' + pageId);
-    if (target) {
-        target.classList.add('active');
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => target.classList.add('page-visible'));
-        });
-    }
-
-    // Re-measure paired card heights now that this page is actually visible.
-    // A hidden page-section (display:none) reports offsetHeight 0 for every
-    // card inside it, so equalizing only works once the target page is the
-    // one that's showing — which is exactly what just happened above.
-    if (typeof equalizeCardHeights === 'function') equalizeCardHeights();
-
-    // Count the hero stats up again every time we land back on Home.
-    if (pageId === 'home') countHeroStats();
-
-    if (step && window.stirWall) window.stirWall();
-
-    // Highlight active nav link
-    navLinkEls.forEach(l => { l.classList.remove('active'); l.removeAttribute('aria-current'); });
-    const matchingLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
-    if (matchingLink) { matchingLink.classList.add('active'); matchingLink.setAttribute('aria-current', 'page'); }
+let currentPage = 'home';
+function setActive(pageId) {
+    if (pageId === currentPage) return;
+    currentPage = pageId;
+    pageSections.forEach(p => p.classList.toggle('active', p.id === 'page-' + pageId));
+    navLinkEls.forEach(l => {
+        const on = l.dataset.page === pageId;
+        l.classList.toggle('active', on);
+        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
     moveMarker();
-
-    // Hide the nav brand on Home — the hero already shows the full name
-    if (navBrandEl) navBrandEl.classList.toggle('nav-brand--hidden', pageId === 'home');
-
-    // Close mobile menu
-    setMenu(false);
-
-    // Jump to top
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    // The hero already shows the full name, so the menu only does elsewhere
+    navBrandEl.classList.toggle('nav-brand--hidden', pageId === 'home');
+    // A few blocks drop into the wall as one section gives way to the next
+    if (window.stirWall) window.stirWall();
 }
+navBrandEl.classList.add('nav-brand--hidden');
 
-if (navBrandEl) {
-    const initialPage = document.querySelector('.page-section.active');
-    navBrandEl.classList.toggle('nav-brand--hidden', initialPage && initialPage.id === 'page-home');
+// The section crossing a line just above the middle of the screen is the
+// current one. While a menu jump is under way the target keeps the marker.
+let jumping = 0;
+function readSection() {
+    if (jumping) return;
+    let now = pageSections[0];
+    pageSections.forEach(p => { if (p.getBoundingClientRect().top <= innerHeight * 0.45) now = p; });
+    setActive(now.id.replace('page-', ''));
+}
+const sectionLine = new IntersectionObserver(readSection, { rootMargin: '-45% 0px -55% 0px' });
+pageSections.forEach(p => sectionLine.observe(p));
+
+function endJump() { clearTimeout(jumping); jumping = 0; readSection(); }
+window.addEventListener('scrollend', () => { if (jumping) endJump(); });
+
+// Layout position: unlike getBoundingClientRect it ignores reveal animations
+function pageTop(el) {
+    let top = 0;
+    for (; el; el = el.offsetParent) top += el.offsetTop;
+    return top;
+}
+function jumpTo(top) {
+    clearTimeout(jumping);
+    top = Math.max(0, Math.min(top, html.scrollHeight - innerHeight));
+    if (reduceMotion.matches) { window.scrollTo({ top, behavior: 'instant' }); jumping = 0; return; }
+    jumping = setTimeout(endJump, 1500);   // for browsers without scrollend
+    // Far away: skip the middle and glide in over the last screen
+    const gap = top - scrollY;
+    if (Math.abs(gap) > innerHeight * 2) window.scrollTo({ top: top - Math.sign(gap) * innerHeight * 0.8, behavior: 'instant' });
+    window.scrollTo({ top, behavior: 'smooth' });
+}
+function switchPage(pageId) {
+    const target = document.getElementById('page-' + pageId);
+    if (!target) return;
+    setMenu(false);
+    setActive(pageId);
+    jumpTo(pageId === 'home' ? 0 : pageTop(target) - document.getElementById('navbar').offsetHeight);
 }
 
 // Wire up every [data-page] element
@@ -153,13 +158,6 @@ document.querySelectorAll('[data-page]').forEach(el => {
     el.addEventListener('click', e => {
         e.preventDefault();
         switchPage(el.getAttribute('data-page'));
-    });
-});
-
-// Animate in the initial active page on first load
-requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-        document.querySelectorAll('.page-section.active').forEach(p => p.classList.add('page-visible'));
     });
 });
 
@@ -315,27 +313,20 @@ document.querySelectorAll('.news-image img').forEach(img => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img.src, img.alt); }
     });
 });
-// News titles that point at a project: switch to the Projects tab, scroll
-// to that card, open its "Show more" and briefly highlight it.
+// News titles that point at a project: go to that card, open its "Show more"
+// and briefly highlight it.
 document.querySelectorAll('.news-link[data-project]').forEach(link => {
     link.addEventListener('click', e => {
         e.preventDefault();
         const card = document.getElementById(link.dataset.project);
         if (!card) return;
-        switchPage('projects');
-        setTimeout(() => {
-            const btn = card.querySelector('.exp-expand-btn');
-            if (btn && btn.getAttribute('aria-expanded') === 'false') btn.click();
-            // The page is still sliding in, so getBoundingClientRect
-            // would be off; offsetTop is layout-based and ignores transforms.
-            let top = 0;
-            for (let el = card; el; el = el.offsetParent) top += el.offsetTop;
-            const navH = document.getElementById('navbar').offsetHeight;
-            window.scrollTo({ top: top - navH - 24, behavior: 'smooth' });
-            card.classList.remove('exp-card--flash');
-            void card.offsetWidth;
-            card.classList.add('exp-card--flash');
-        }, 80);
+        const btn = card.querySelector('.exp-expand-btn');
+        if (btn && btn.getAttribute('aria-expanded') === 'false') btn.click();
+        setActive('projects');
+        jumpTo(pageTop(card) - document.getElementById('navbar').offsetHeight - 24);
+        card.classList.remove('exp-card--flash');
+        void card.offsetWidth;
+        card.classList.add('exp-card--flash');
     });
 });
 

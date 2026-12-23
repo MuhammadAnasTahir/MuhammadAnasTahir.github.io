@@ -205,7 +205,6 @@ function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak
 
     new IntersectionObserver(([e]) => hero.see(e.isIntersecting)).observe(heroCanvas);
     // The hero has its own blocks, so the wall waits until it is mostly gone
-    // (a hidden tab reports ratio 0, so other tabs always show it).
     new IntersectionObserver(([e]) => {
         const on = e.intersectionRatio < 0.3;
         root.classList.toggle('wall-on', on);
@@ -215,7 +214,7 @@ function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak
     heroCanvas.addEventListener('pointerdown', () => { if (!still.matches) { hero.arrive(); hero.wake(); } });
 
     // Called by main.js: recolour with the theme, and drop a few blocks into
-    // the wall when the tab changes
+    // the wall when the section changes
     window.repaintPack = () => { hero.repaint(); wall.repaint(); };
     window.stirWall = () => {
         if (still.matches) return;

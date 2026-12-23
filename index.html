@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,400..800&display=swap" rel="stylesheet">
     <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');</script>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -21,13 +21,13 @@
     <!-- NAVIGATION -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#" class="nav-brand" data-page="home">Muhammad Anas Tahir</a>
+            <a href="#page-home" class="nav-brand" data-page="home">Muhammad Anas Tahir</a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
-                <li><a href="#" class="nav-link" data-page="research">Research</a></li>
-                <li><a href="#" class="nav-link" data-page="experience">Experience</a></li>
-                <li><a href="#" class="nav-link" data-page="projects">Projects</a></li>
-                <li><a href="#" class="nav-link" data-page="more">More</a></li>
+                <li><a href="#page-home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#page-research" class="nav-link" data-page="research">Research</a></li>
+                <li><a href="#page-experience" class="nav-link" data-page="experience">Experience</a></li>
+                <li><a href="#page-projects" class="nav-link" data-page="projects">Projects</a></li>
+                <li><a href="#page-more" class="nav-link" data-page="more">More</a></li>
             </ul>
             <div class="nav-actions">
                 <a href="assets/Resume - Muhammad Anas Tahir.pdf" class="resume-btn" target="_blank" rel="noopener noreferrer">
@@ -45,7 +45,7 @@
     </nav>
 
     <!-- ═══════ HOME ═══════ -->
-    <div class="page-section active page-visible" id="page-home">
+    <div class="page-section active" id="page-home">
 
         <section class="hero hero-flow" id="hero">
             <!-- Live Online Bin Packing run (Best Fit), drawn by js/pack.js -->
@@ -79,11 +79,11 @@
                     </div>
 
                     <div class="hero-flow-cta hero-fade" style="--d:0.3s">
-                        <a href="#" class="hero-cta-primary" data-page="research">
+                        <a href="#page-research" class="hero-cta-primary" data-page="research">
                             View Research
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7V5z"/></svg>
                         </a>
-                        <a href="#" class="hero-cta-secondary" data-page="experience">View Experiences</a>
+                        <a href="#page-experience" class="hero-cta-secondary" data-page="experience">View Experiences</a>
                     </div>
 
                     <div class="hero-stats-grid hero-fade" style="--d:0.36s">
@@ -115,7 +115,7 @@
             <div class="container">
                 <div class="news-header">
                     <h2 class="news-title">News</h2>
-                    <a href="#" class="news-view-all" data-page="projects">View More Projects <span aria-hidden="true">&rarr;</span></a>
+                    <a href="#page-projects" class="news-view-all" data-page="projects">View More Projects <span aria-hidden="true">&rarr;</span></a>
                 </div>
                 <div class="news-list">
                     <div class="news-card news-card--fly-left" style="--d:0.1s">
@@ -299,10 +299,315 @@
         </section>
     </div>
 
+    <!-- ═══════ EXPERIENCE ═══════ -->
+    <div class="page-section" id="page-experience">
+        <section class="section page-top">
+            <div class="container">
+                <!-- ─── Professional Experience ─── -->
+                <h3 class="exp-group-title">Professional Experience</h3>
+                <div class="exp-grid exp-records" id="expProGrid">
+
+                    <div class="card exp-card">
+                        <div class="rec-lead">
+                        <div class="exp-card-top">
+                            <div class="exp-logo exp-logo--wide"><img loading="lazy" src="Logos/Franchable.png" alt="Franchable"></div>
+                            <div class="exp-heading">
+                                <h3>Go-To-Market (GTM) Engineer</h3>
+                                <p class="exp-org"><a href="https://www.franchable.com" class="org-link" target="_blank" rel="noopener noreferrer">Franchable</a></p>
+                            </div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>New York (Remote)</span>
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>June 2026 &ndash; October 2026</span>
+                        </div>
+                        </div>
+                        <div class="rec-detail">
+                        <div class="exp-body">
+                            <ul>
+                                <li>Built a Python pipeline that parses franchisee contact data from Franchise Disclosure Documents (FDD) PDFs and CSV sources across 1000+ franchise brands. Cut per-franchise processing time from 2 hours to about 15 minutes.</li>
+                                <li>Generated 10,000+ qualified franchisee leads monthly for SBA loan outreach by automating parsing, extraction and enrichment of data.</li>
+                                <li>Built a multi-tier enrichment system using pattern detection and business rules. Produces clean datasets ready for outreach.</li>
+                                <li>Wrote outreach copy for email and cold campaigns targeting franchisee ICPs and reached out to franchisee leads directly as part of the GTM outbound effort by using enriched contact data to prioritize high-value multi-unit owners.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-tags-block">
+                            <div class="exp-tags">
+                                <span class="exp-tag">Python</span>
+                                <span class="exp-tag">Pandas</span>
+                                <span class="exp-tag">NumPy</span>
+                                <span class="exp-tag">Lead Generation</span>
+                                <span class="exp-tag">Copywriting</span>
+                                <span class="exp-tag">Automation</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="card exp-card">
+                        <div class="rec-lead">
+                        <div class="exp-card-top">
+                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/Systems.jpg" alt="Systems Limited"></div>
+                            <div class="exp-heading">
+                                <h3>AI/ML Intern</h3>
+                                <p class="exp-org"><a href="https://www.systemsltd.com" class="org-link" target="_blank" rel="noopener noreferrer">Systems Limited</a> (Forbes Asia, Best Under a Billion 2026)</p>
+                            </div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Lahore (On-site)</span>
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>July 2026 &ndash; August 2026</span>
+                        </div>
+                        </div>
+                        <div class="rec-detail">
+                        <div class="exp-body">
+                            <ul>
+                                <li>Contributed to deploying open-source LLMs on company-owned GPU servers via vLLM and LiteLLM, giving developers a self-hosted alternative to paid coding assistants and cutting subscription costs by an estimated $6M per year.</li>
+                                <li>Built the evaluation framework and API layer to benchmark self-hosted models including DeepSeek, GLM, and Qwen against commercial tools (Claude Code and Cursor), using React, FastAPI, and pydantic to wire latency, cost, and pass-rate metrics into a database for model selection.</li>
+                                <li>Ran structured load and latency testing across multiple model configurations on the GPU infrastructure, measuring throughput and response times under concurrent requests to identify the most efficient setup for production use.</li>
+                                <li>Documented deployment steps, benchmark results, and model trade-offs for the company&rsquo;s C-level, giving them a clear reference to which self-hosted models to adopt for internal use.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-tags-block">
+                            <div class="exp-tags">
+                                <span class="exp-tag">vLLM</span>
+                                <span class="exp-tag">LiteLLM</span>
+                                <span class="exp-tag">FastAPI</span>
+                                <span class="exp-tag">React</span>
+                                <span class="exp-tag">pydantic</span>
+                                <span class="exp-tag">Python</span>
+                                <span class="exp-tag">GPU Infrastructure</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="card exp-card">
+                        <div class="rec-lead">
+                        <div class="exp-card-top">
+                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/INSIDER.jpg" alt="INSIDER"></div>
+                            <div class="exp-heading">
+                                <h3>Marketing Intern</h3>
+                                <p class="exp-org"><a href="https://insiderbix.com/" class="org-link" target="_blank" rel="noopener noreferrer">INSIDER (SMC-PVT) LTD</a></p>
+                            </div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Lahore (Hybrid)</span>
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>June 2023 &ndash; July 2023</span>
+                        </div>
+                        </div>
+                        <div class="rec-detail">
+                        <div class="exp-body">
+                            <ul>
+                                <li>Designed a full marketing strategy from scratch: Semrush analysis of competitor positioning and audience behavior across 5+ market segments, surfacing content and distribution gaps that set the campaign's direction.</li>
+                                <li>Increased platform viewership by 70% over six weeks through targeted content adjustments and distribution changes driven by weekly performance data from analytics dashboards.</li>
+                                <li>Produced weekly reports tracking reach, engagement rate, and click-through rate, presenting findings directly to the team to inform ongoing campaign decisions.</li>
+                                <li>Closed the internship with a special payout and a direct endorsement from the CEO, cited as recognition for delivering measurable, documented impact.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-tags-block">
+                            <div class="exp-tags">
+                                <span class="exp-tag">Semrush</span>
+                                <span class="exp-tag">Excel</span>
+                                <span class="exp-tag">Data Analysis</span>
+                                <span class="exp-tag">Market Research</span>
+                                <span class="exp-tag">Digital Marketing</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="card exp-card">
+                        <div class="rec-lead">
+                        <div class="exp-card-top">
+                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/OpenKitchens.png" alt="Open Kitchens Project Pakistan"></div>
+                            <div class="exp-heading">
+                                <h3>Media Manager and Volunteer Programme Coordinator</h3>
+                                <p class="exp-org"><a href="https://www.openkitchens.org/" class="org-link" target="_blank" rel="noopener noreferrer">Open Kitchens Project Pakistan</a></p>
+                            </div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Lahore (Hybrid)</span>
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>June 2025 &ndash; October 2025</span>
+                        </div>
+                        </div>
+                        <div class="rec-detail">
+                        <div class="exp-body">
+                            <ul>
+                                <li>Designed and managed end-to-end social media content across Instagram and WhatsApp, developing a consistent posting schedule and content calendar that grew online engagement and reach by 25% over a four-month period.</li>
+                                <li>Built and led a volunteer programme from the ground up, handling the full recruitment cycle across 200+ volunteers including outreach, screening, onboarding, and role assignment to ensure the right people were placed in the right functions.</li>
+                                <li>Developed and delivered structured training sessions for incoming volunteers, covering organisational goals, operational procedures, and conduct expectations to ensure consistent quality of service delivery across all programme activities.</li>
+                                <li>Coordinated day-to-day logistics and communication across a large volunteer base, managing scheduling, attendance, and task allocation while maintaining clear lines of accountability between team leads and ground-level volunteers.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-tags-block">
+                            <div class="exp-tags">
+                                <span class="exp-tag">Video/Image Editing</span>
+                                <span class="exp-tag">Recruitment</span>
+                                <span class="exp-tag">Content Creation</span>
+                                <span class="exp-tag">Nonprofit Operations</span>
+                                <span class="exp-tag">Campaigns</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="card exp-card exp-card--extra">
+                        <div class="rec-lead">
+                        <div class="exp-card-top">
+                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/DKU logo.png" alt="Duke Kunshan University"></div>
+                            <div class="exp-heading">
+                                <h3>Sports Complex Associate and Senior Event Associate</h3>
+                                <p class="exp-org"><a href="https://athletics.dukekunshan.edu.cn/" class="org-link" target="_blank" rel="noopener noreferrer">Department of Athletics</a>, <a href="https://www.dukekunshan.edu.cn" class="org-link" target="_blank" rel="noopener noreferrer">Duke Kunshan University</a></p>
+                            </div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Kunshan, China (On-site)</span>
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>August 2025 &ndash; April 2026</span>
+                        </div>
+                        </div>
+                        <div class="rec-detail">
+                        <div class="exp-body">
+                            <ul>
+                                <li>Managed front-desk operations for a sports complex serving 2,000+ registered members, handling daily member check-ins, facility inquiries, and first-point-of-contact support to ensure a smooth and welcoming user experience throughout each shift.</li>
+                                <li>Tracked issuance and return of sports equipment across multiple categories, maintaining accurate inventory records and flagging losses or damage to supervisory staff to keep facilities fully stocked and operational at all times.</li>
+                                <li>Coordinated logistics and on-ground execution for large-scale inter-university tournaments including the DKU Invitational Cup and the Sino-Foreign University Cup, managing venue setup, scheduling, team registration, and real-time event operations for competitions with 1,000+ participants.</li>
+                                <li>Served as a senior point of coordination between the athletics department, participating university teams, and on-site volunteers during multi-day tournament events, ensuring communication flow and resolving operational issues as they arose.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-tags-block">
+                            <div class="exp-tags">
+                                <span class="exp-tag">Logistics</span>
+                                <span class="exp-tag">Scheduling</span>
+                                <span class="exp-tag">Inventory Tracking</span>
+                                <span class="exp-tag">Customer Service</span>
+                                <span class="exp-tag">Operations</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="exp-more-btn" id="expMoreBtn" type="button">
+                    <span>Show more (1 more)</span>
+                    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+
+                <!-- ─── Teaching Experience ─── -->
+                <h3 class="exp-group-title">Teaching Experience</h3>
+                <div class="exp-grid exp-records">
+
+                    <div class="card exp-card">
+                        <div class="rec-lead">
+                        <div class="exp-card-top">
+                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/DKU logo.png" alt="Duke Kunshan University"></div>
+                            <div class="exp-heading">
+                                <h3>Chinese Language Peer Tutor</h3>
+                                <p class="exp-org"><a href="https://lcc.dukekunshan.edu.cn/" class="org-link" target="_blank" rel="noopener noreferrer">Language and Culture Center</a>, <a href="https://www.dukekunshan.edu.cn" class="org-link" target="_blank" rel="noopener noreferrer">Duke Kunshan University</a></p>
+                            </div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Kunshan, China (On-site)</span>
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>January 2026 &ndash; May 2026</span>
+                        </div>
+                        </div>
+                        <div class="rec-detail">
+                        <div class="exp-body">
+                            <ul>
+                                <li>Ran 2&ndash;3 walk-in Mandarin tutoring sessions per week for international students, covering conversational fluency, tone pronunciation, grammar patterns, and vocabulary retention.</li>
+                                <li>Kept a running record of each student's progress across sessions and reshaped the teaching approach around recurring errors, comprehension gaps, and the feedback students gave after every meeting.</li>
+                                <li>Coordinated with the Language and Culture Center to keep tutoring aligned with ongoing course syllabi, so sessions reinforced what students covered in class instead of repeating it.</li>
+                                <li>Tutored as a fellow learner of the language, drawing on firsthand struggles with tones and characters to make explanations understandable for beginners.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-tags-block">
+                            <div class="exp-tags">
+                                <span class="exp-tag">Chinese (中文)</span>
+                                <span class="exp-tag">Communication</span>
+                                <span class="exp-tag">Lesson Planning</span>
+                                <span class="exp-tag">Progress Tracking</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="card exp-card">
+                        <div class="rec-lead">
+                        <div class="exp-card-top">
+                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/book-transparent.png" alt="Private Tutoring"></div>
+                            <div class="exp-heading">
+                                <h3>Private Tutor (SAT)</h3>
+                                <p class="exp-org">Self-employed</p>
+                            </div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Remote</span>
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>May 2025 &ndash; October 2025</span>
+                        </div>
+                        </div>
+                        <div class="rec-detail">
+                        <div class="exp-body">
+                            <ul>
+                                <li>Tutored a student one-on-one for SAT English and Math across a 6-month period, running 4 to 5 remote sessions per week built around their target score.</li>
+                                <li>Diagnosed weak areas from full-length practice tests and focused each session on the question types costing the most points, tracking section scores across attempts to measure progress.</li>
+                                <li>Worked through hundreds of practice questions across all SAT sections under timed conditions, teaching pacing and elimination methods to improve both accuracy and speed.</li>
+                                <li>Built a study plan mapped to the student&rsquo;s test date, adjusting weekly targets based on recurring errors and mock-test results.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-tags-block">
+                            <div class="exp-tags">
+                                <span class="exp-tag">Tutoring</span>
+                                <span class="exp-tag">Lesson Planning</span>
+                                <span class="exp-tag">Progress Tracking</span>
+                                <span class="exp-tag">Remote Instruction</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="card exp-card">
+                        <div class="rec-lead">
+                        <div class="exp-card-top">
+                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/book-transparent.png" alt="Private Tutoring"></div>
+                            <div class="exp-heading">
+                                <h3>Private Tutor (Computer Science)</h3>
+                                <p class="exp-org">Self-employed</p>
+                            </div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Remote</span>
+                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>January 2025 &ndash; May 2025</span>
+                        </div>
+                        </div>
+                        <div class="rec-detail">
+                        <div class="exp-body">
+                            <ul>
+                                <li>Taught O-level Computer Science in Python over a 3-month period, running 2 to 3 remote sessions per week from fundamentals through to exam-level programming.</li>
+                                <li>Covered core concepts including variables, loops, conditionals, functions, and basic data structures, reinforcing each with hands-on coding exercises.</li>
+                                <li>Guided the student through writing and debugging their own programs, working through dozens of exam-style questions to build problem-solving speed ahead of assessments.</li>
+                            </ul>
+                        </div>
+                        <div class="exp-tags-block">
+                            <div class="exp-tags">
+                                <span class="exp-tag">Python</span>
+                                <span class="exp-tag">Tutoring</span>
+                                <span class="exp-tag">Lesson Planning</span>
+                                <span class="exp-tag">Progress Tracking</span>
+                                <span class="exp-tag">Remote Instruction</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
     <!-- ═══════ PROJECTS ═══════ -->
     <div class="page-section" id="page-projects">
         <section class="section page-top">
             <div class="container">
+                <h2 class="exp-group-title">Projects</h2>
                 <div class="exp-grid exp-tiles">
                     <!-- Sach Batao — 1st Place, Code for Pakistan hackathon -->
                     <div id="project-sach-batao" class="card exp-card exp-card--winner">
@@ -853,310 +1158,6 @@
         </section>
     </div>
 
-    <!-- ═══════ EXPERIENCE ═══════ -->
-    <div class="page-section" id="page-experience">
-        <section class="section page-top">
-            <div class="container">
-                <!-- ─── Professional Experience ─── -->
-                <h3 class="exp-group-title">Professional Experience</h3>
-                <div class="exp-grid exp-records" id="expProGrid">
-
-                    <div class="card exp-card">
-                        <div class="rec-lead">
-                        <div class="exp-card-top">
-                            <div class="exp-logo exp-logo--wide"><img loading="lazy" src="Logos/Franchable.png" alt="Franchable"></div>
-                            <div class="exp-heading">
-                                <h3>Go-To-Market (GTM) Engineer</h3>
-                                <p class="exp-org"><a href="https://www.franchable.com" class="org-link" target="_blank" rel="noopener noreferrer">Franchable</a></p>
-                            </div>
-                        </div>
-                        <div class="exp-meta">
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>New York (Remote)</span>
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>June 2026 &ndash; October 2026</span>
-                        </div>
-                        </div>
-                        <div class="rec-detail">
-                        <div class="exp-body">
-                            <ul>
-                                <li>Built a Python pipeline that parses franchisee contact data from Franchise Disclosure Documents (FDD) PDFs and CSV sources across 1000+ franchise brands. Cut per-franchise processing time from 2 hours to about 15 minutes.</li>
-                                <li>Generated 10,000+ qualified franchisee leads monthly for SBA loan outreach by automating parsing, extraction and enrichment of data.</li>
-                                <li>Built a multi-tier enrichment system using pattern detection and business rules. Produces clean datasets ready for outreach.</li>
-                                <li>Wrote outreach copy for email and cold campaigns targeting franchisee ICPs and reached out to franchisee leads directly as part of the GTM outbound effort by using enriched contact data to prioritize high-value multi-unit owners.</li>
-                            </ul>
-                        </div>
-                        <div class="exp-tags-block">
-                            <div class="exp-tags">
-                                <span class="exp-tag">Python</span>
-                                <span class="exp-tag">Pandas</span>
-                                <span class="exp-tag">NumPy</span>
-                                <span class="exp-tag">Lead Generation</span>
-                                <span class="exp-tag">Copywriting</span>
-                                <span class="exp-tag">Automation</span>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                    <div class="card exp-card">
-                        <div class="rec-lead">
-                        <div class="exp-card-top">
-                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/Systems.jpg" alt="Systems Limited"></div>
-                            <div class="exp-heading">
-                                <h3>AI/ML Intern</h3>
-                                <p class="exp-org"><a href="https://www.systemsltd.com" class="org-link" target="_blank" rel="noopener noreferrer">Systems Limited</a> (Forbes Asia, Best Under a Billion 2026)</p>
-                            </div>
-                        </div>
-                        <div class="exp-meta">
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Lahore (On-site)</span>
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>July 2026 &ndash; August 2026</span>
-                        </div>
-                        </div>
-                        <div class="rec-detail">
-                        <div class="exp-body">
-                            <ul>
-                                <li>Contributed to deploying open-source LLMs on company-owned GPU servers via vLLM and LiteLLM, giving developers a self-hosted alternative to paid coding assistants and cutting subscription costs by an estimated $6M per year.</li>
-                                <li>Built the evaluation framework and API layer to benchmark self-hosted models including DeepSeek, GLM, and Qwen against commercial tools (Claude Code and Cursor), using React, FastAPI, and pydantic to wire latency, cost, and pass-rate metrics into a database for model selection.</li>
-                                <li>Ran structured load and latency testing across multiple model configurations on the GPU infrastructure, measuring throughput and response times under concurrent requests to identify the most efficient setup for production use.</li>
-                                <li>Documented deployment steps, benchmark results, and model trade-offs for the company&rsquo;s C-level, giving them a clear reference to which self-hosted models to adopt for internal use.</li>
-                            </ul>
-                        </div>
-                        <div class="exp-tags-block">
-                            <div class="exp-tags">
-                                <span class="exp-tag">vLLM</span>
-                                <span class="exp-tag">LiteLLM</span>
-                                <span class="exp-tag">FastAPI</span>
-                                <span class="exp-tag">React</span>
-                                <span class="exp-tag">pydantic</span>
-                                <span class="exp-tag">Python</span>
-                                <span class="exp-tag">GPU Infrastructure</span>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                    <div class="card exp-card">
-                        <div class="rec-lead">
-                        <div class="exp-card-top">
-                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/INSIDER.jpg" alt="INSIDER"></div>
-                            <div class="exp-heading">
-                                <h3>Marketing Intern</h3>
-                                <p class="exp-org"><a href="https://insiderbix.com/" class="org-link" target="_blank" rel="noopener noreferrer">INSIDER (SMC-PVT) LTD</a></p>
-                            </div>
-                        </div>
-                        <div class="exp-meta">
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Lahore (Hybrid)</span>
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>June 2023 &ndash; July 2023</span>
-                        </div>
-                        </div>
-                        <div class="rec-detail">
-                        <div class="exp-body">
-                            <ul>
-                                <li>Designed a full marketing strategy from scratch: Semrush analysis of competitor positioning and audience behavior across 5+ market segments, surfacing content and distribution gaps that set the campaign's direction.</li>
-                                <li>Increased platform viewership by 70% over six weeks through targeted content adjustments and distribution changes driven by weekly performance data from analytics dashboards.</li>
-                                <li>Produced weekly reports tracking reach, engagement rate, and click-through rate, presenting findings directly to the team to inform ongoing campaign decisions.</li>
-                                <li>Closed the internship with a special payout and a direct endorsement from the CEO, cited as recognition for delivering measurable, documented impact.</li>
-                            </ul>
-                        </div>
-                        <div class="exp-tags-block">
-                            <div class="exp-tags">
-                                <span class="exp-tag">Semrush</span>
-                                <span class="exp-tag">Excel</span>
-                                <span class="exp-tag">Data Analysis</span>
-                                <span class="exp-tag">Market Research</span>
-                                <span class="exp-tag">Digital Marketing</span>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                    <div class="card exp-card">
-                        <div class="rec-lead">
-                        <div class="exp-card-top">
-                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/OpenKitchens.png" alt="Open Kitchens Project Pakistan"></div>
-                            <div class="exp-heading">
-                                <h3>Media Manager and Volunteer Programme Coordinator</h3>
-                                <p class="exp-org"><a href="https://www.openkitchens.org/" class="org-link" target="_blank" rel="noopener noreferrer">Open Kitchens Project Pakistan</a></p>
-                            </div>
-                        </div>
-                        <div class="exp-meta">
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Lahore (Hybrid)</span>
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>June 2025 &ndash; October 2025</span>
-                        </div>
-                        </div>
-                        <div class="rec-detail">
-                        <div class="exp-body">
-                            <ul>
-                                <li>Designed and managed end-to-end social media content across Instagram and WhatsApp, developing a consistent posting schedule and content calendar that grew online engagement and reach by 25% over a four-month period.</li>
-                                <li>Built and led a volunteer programme from the ground up, handling the full recruitment cycle across 200+ volunteers including outreach, screening, onboarding, and role assignment to ensure the right people were placed in the right functions.</li>
-                                <li>Developed and delivered structured training sessions for incoming volunteers, covering organisational goals, operational procedures, and conduct expectations to ensure consistent quality of service delivery across all programme activities.</li>
-                                <li>Coordinated day-to-day logistics and communication across a large volunteer base, managing scheduling, attendance, and task allocation while maintaining clear lines of accountability between team leads and ground-level volunteers.</li>
-                            </ul>
-                        </div>
-                        <div class="exp-tags-block">
-                            <div class="exp-tags">
-                                <span class="exp-tag">Video/Image Editing</span>
-                                <span class="exp-tag">Recruitment</span>
-                                <span class="exp-tag">Content Creation</span>
-                                <span class="exp-tag">Nonprofit Operations</span>
-                                <span class="exp-tag">Campaigns</span>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                    <div class="card exp-card exp-card--extra">
-                        <div class="rec-lead">
-                        <div class="exp-card-top">
-                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/DKU logo.png" alt="Duke Kunshan University"></div>
-                            <div class="exp-heading">
-                                <h3>Sports Complex Associate and Senior Event Associate</h3>
-                                <p class="exp-org"><a href="https://athletics.dukekunshan.edu.cn/" class="org-link" target="_blank" rel="noopener noreferrer">Department of Athletics</a>, <a href="https://www.dukekunshan.edu.cn" class="org-link" target="_blank" rel="noopener noreferrer">Duke Kunshan University</a></p>
-                            </div>
-                        </div>
-                        <div class="exp-meta">
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Kunshan, China (On-site)</span>
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>August 2025 &ndash; April 2026</span>
-                        </div>
-                        </div>
-                        <div class="rec-detail">
-                        <div class="exp-body">
-                            <ul>
-                                <li>Managed front-desk operations for a sports complex serving 2,000+ registered members, handling daily member check-ins, facility inquiries, and first-point-of-contact support to ensure a smooth and welcoming user experience throughout each shift.</li>
-                                <li>Tracked issuance and return of sports equipment across multiple categories, maintaining accurate inventory records and flagging losses or damage to supervisory staff to keep facilities fully stocked and operational at all times.</li>
-                                <li>Coordinated logistics and on-ground execution for large-scale inter-university tournaments including the DKU Invitational Cup and the Sino-Foreign University Cup, managing venue setup, scheduling, team registration, and real-time event operations for competitions with 1,000+ participants.</li>
-                                <li>Served as a senior point of coordination between the athletics department, participating university teams, and on-site volunteers during multi-day tournament events, ensuring communication flow and resolving operational issues as they arose.</li>
-                            </ul>
-                        </div>
-                        <div class="exp-tags-block">
-                            <div class="exp-tags">
-                                <span class="exp-tag">Logistics</span>
-                                <span class="exp-tag">Scheduling</span>
-                                <span class="exp-tag">Inventory Tracking</span>
-                                <span class="exp-tag">Customer Service</span>
-                                <span class="exp-tag">Operations</span>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <button class="exp-more-btn" id="expMoreBtn" type="button">
-                    <span>Show more (1 more)</span>
-                    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-                </button>
-
-                <!-- ─── Teaching Experience ─── -->
-                <h3 class="exp-group-title">Teaching Experience</h3>
-                <div class="exp-grid exp-records">
-
-                    <div class="card exp-card">
-                        <div class="rec-lead">
-                        <div class="exp-card-top">
-                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/DKU logo.png" alt="Duke Kunshan University"></div>
-                            <div class="exp-heading">
-                                <h3>Chinese Language Peer Tutor</h3>
-                                <p class="exp-org"><a href="https://lcc.dukekunshan.edu.cn/" class="org-link" target="_blank" rel="noopener noreferrer">Language and Culture Center</a>, <a href="https://www.dukekunshan.edu.cn" class="org-link" target="_blank" rel="noopener noreferrer">Duke Kunshan University</a></p>
-                            </div>
-                        </div>
-                        <div class="exp-meta">
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Kunshan, China (On-site)</span>
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>January 2026 &ndash; May 2026</span>
-                        </div>
-                        </div>
-                        <div class="rec-detail">
-                        <div class="exp-body">
-                            <ul>
-                                <li>Ran 2&ndash;3 walk-in Mandarin tutoring sessions per week for international students, covering conversational fluency, tone pronunciation, grammar patterns, and vocabulary retention.</li>
-                                <li>Kept a running record of each student's progress across sessions and reshaped the teaching approach around recurring errors, comprehension gaps, and the feedback students gave after every meeting.</li>
-                                <li>Coordinated with the Language and Culture Center to keep tutoring aligned with ongoing course syllabi, so sessions reinforced what students covered in class instead of repeating it.</li>
-                                <li>Tutored as a fellow learner of the language, drawing on firsthand struggles with tones and characters to make explanations understandable for beginners.</li>
-                            </ul>
-                        </div>
-                        <div class="exp-tags-block">
-                            <div class="exp-tags">
-                                <span class="exp-tag">Chinese (中文)</span>
-                                <span class="exp-tag">Communication</span>
-                                <span class="exp-tag">Lesson Planning</span>
-                                <span class="exp-tag">Progress Tracking</span>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                    <div class="card exp-card">
-                        <div class="rec-lead">
-                        <div class="exp-card-top">
-                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/book-transparent.png" alt="Private Tutoring"></div>
-                            <div class="exp-heading">
-                                <h3>Private Tutor (SAT)</h3>
-                                <p class="exp-org">Self-employed</p>
-                            </div>
-                        </div>
-                        <div class="exp-meta">
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Remote</span>
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>May 2025 &ndash; October 2025</span>
-                        </div>
-                        </div>
-                        <div class="rec-detail">
-                        <div class="exp-body">
-                            <ul>
-                                <li>Tutored a student one-on-one for SAT English and Math across a 6-month period, running 4 to 5 remote sessions per week built around their target score.</li>
-                                <li>Diagnosed weak areas from full-length practice tests and focused each session on the question types costing the most points, tracking section scores across attempts to measure progress.</li>
-                                <li>Worked through hundreds of practice questions across all SAT sections under timed conditions, teaching pacing and elimination methods to improve both accuracy and speed.</li>
-                                <li>Built a study plan mapped to the student&rsquo;s test date, adjusting weekly targets based on recurring errors and mock-test results.</li>
-                            </ul>
-                        </div>
-                        <div class="exp-tags-block">
-                            <div class="exp-tags">
-                                <span class="exp-tag">Tutoring</span>
-                                <span class="exp-tag">Lesson Planning</span>
-                                <span class="exp-tag">Progress Tracking</span>
-                                <span class="exp-tag">Remote Instruction</span>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                    <div class="card exp-card">
-                        <div class="rec-lead">
-                        <div class="exp-card-top">
-                            <div class="exp-logo exp-logo--flat"><img loading="lazy" src="Logos/book-transparent.png" alt="Private Tutoring"></div>
-                            <div class="exp-heading">
-                                <h3>Private Tutor (Computer Science)</h3>
-                                <p class="exp-org">Self-employed</p>
-                            </div>
-                        </div>
-                        <div class="exp-meta">
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><path d="M12 21c-4.2-3.7-6.5-7.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 13.8 16.2 17.3 12 21z"/><circle cx="12" cy="10.2" r="2.4"/></svg>Remote</span>
-                            <span class="exp-meta-item"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>January 2025 &ndash; May 2025</span>
-                        </div>
-                        </div>
-                        <div class="rec-detail">
-                        <div class="exp-body">
-                            <ul>
-                                <li>Taught O-level Computer Science in Python over a 3-month period, running 2 to 3 remote sessions per week from fundamentals through to exam-level programming.</li>
-                                <li>Covered core concepts including variables, loops, conditionals, functions, and basic data structures, reinforcing each with hands-on coding exercises.</li>
-                                <li>Guided the student through writing and debugging their own programs, working through dozens of exam-style questions to build problem-solving speed ahead of assessments.</li>
-                            </ul>
-                        </div>
-                        <div class="exp-tags-block">
-                            <div class="exp-tags">
-                                <span class="exp-tag">Python</span>
-                                <span class="exp-tag">Tutoring</span>
-                                <span class="exp-tag">Lesson Planning</span>
-                                <span class="exp-tag">Progress Tracking</span>
-                                <span class="exp-tag">Remote Instruction</span>
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    </div>
-
     <!-- ═══════ MORE ═══════ -->
     <div class="page-section" id="page-more">
         <section class="section page-top">
@@ -1280,7 +1281,7 @@
         <img src="" alt="" id="lightboxImg">
     </div>
 
-    <script src="js/pack.js?v=6"></script>
-    <script src="js/main.js?v=6"></script>
+    <script src="js/pack.js?v=7"></script>
+    <script src="js/main.js?v=7"></script>
 </body>
 </html>
