@@ -46,14 +46,13 @@ function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak
 
     // The bins allowed to move. With `beside` set (the content column's width)
     // that is only the ones in the margins, never those behind the cards.
-    // With `after` it is those past that share of the width, clear of the text.
+    // `after` adds everything past that share of the width (the portrait side).
     function lively() {
-        if (after && W > 860) return bins.filter((_, i) => i * (colW + GAP) >= W * after);
         if (!beside) return bins;
         const edge = (W - beside) / 2;
         const out = bins.filter((_, i) => {
             const mid = i * (colW + GAP) + colW / 2;
-            return mid < edge || mid > W - edge;
+            return mid < edge || mid > W - edge || (after && mid - colW / 2 >= W * after);
         });
         return out.length ? out : [bins[0], bins[bins.length - 1]];
     }
@@ -201,7 +200,7 @@ function createPack(canvas, { tokens, bin, live, pace = 1, frame = 0, glow: peak
     const heroEl = document.getElementById('hero');
     const heroCanvas = document.getElementById('heroPack');
 
-    const hero = createPack(heroCanvas, { tokens: 'pack', bin: '--pack-bin', live: true, after: 0.5 });
+    const hero = createPack(heroCanvas, { tokens: 'pack', bin: '--pack-bin', live: true, beside: 1200, after: 0.5 });
     const wall = createPack(document.getElementById('sitePack'), { tokens: 'wall', live: false, pace: 2.2, frame: 30, glow: 0.45, beside: 1200 });
 
     new IntersectionObserver(([e]) => hero.see(e.isIntersecting)).observe(heroCanvas);

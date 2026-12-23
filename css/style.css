@@ -194,7 +194,7 @@ a, button, select { touch-action: manipulation; }
 .nav-marker {
     position: absolute;
     left: 0; bottom: 0;
-    width: 1px; height: 3px;
+    width: 100px; height: 3px;
     background: var(--accent);
     transform-origin: left;
     transform: translateX(var(--mx, 0)) scaleX(var(--mw, 0));
@@ -252,18 +252,18 @@ a, button, select { touch-action: manipulation; }
 
 .hero { position: relative; overflow: clip; }
 
-/* The blocks run edge to edge and dissolve toward the text, the nav and the
-   section below, so the wall has no visible outline */
+/* The blocks run edge to edge, dim behind the text, and dissolve toward the
+   nav and the section below, so the wall has no visible outline */
 .hero-pack {
     position: absolute;
     inset: 0;
     width: 100%; height: 100%;
     -webkit-mask-image:
-        linear-gradient(to right, transparent 32%, rgba(0, 0, 0, 0.22) 45%, #000 68%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.27) 14%, rgba(0, 0, 0, 0.27) 44%, #000 68%),
         linear-gradient(to bottom, transparent 3%, #000 26%, #000 48%, transparent 90%);
     -webkit-mask-composite: source-in;
     mask-image:
-        linear-gradient(to right, transparent 32%, rgba(0, 0, 0, 0.22) 45%, #000 68%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.27) 14%, rgba(0, 0, 0, 0.27) 44%, #000 68%),
         linear-gradient(to bottom, transparent 3%, #000 26%, #000 48%, transparent 90%);
     mask-composite: intersect;
 }
@@ -375,7 +375,7 @@ a, button, select { touch-action: manipulation; }
 
 @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-        .news-card, .exp-card:not(.more-tile), .news-header, .about-body p, #about .section-title {
+        .news-card, .exp-card:not(.more-tile), .news-header, .about-body, #about .section-title {
             animation: enter linear both;
             animation-timeline: view();
             animation-range: entry 0px entry 200px;
@@ -487,9 +487,11 @@ a, button, select { touch-action: manipulation; }
 ═══════════════════════════════════════ */
 
 #news  { padding: 48px 0 40px; }
-#about .container { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; }
-.about-body p { font-size: 1.24rem; line-height: 1.62; max-width: 36em; }
-.about-body p + p { margin-top: 24px; color: var(--muted); }
+#about { padding-top: 64px; }
+#about .section-title { margin-bottom: 36px; }
+.about-body { padding: 36px 40px 38px; border-radius: var(--radius); background: var(--surface); }
+.about-body p { font-size: 1.2rem; line-height: 1.65; }
+.about-body p + p { margin-top: 18px; }
 
 /* ═══════════════════════════════════════
    CARDS: shared pieces
@@ -873,7 +875,9 @@ a, button, select { touch-action: manipulation; }
     .news-list .news-card:nth-child(n) { grid-column: auto; }
     .news-image { height: auto; aspect-ratio: 4 / 3; }
     .news-image.news-image--logo { aspect-ratio: auto; }
-    #about .container, .exp-tiles, .more-grid { grid-template-columns: 1fr; }
+    .about-body { padding: 26px 24px 28px; }
+    .about-body p { font-size: 1.1rem; }
+    .exp-tiles, .more-grid { grid-template-columns: 1fr; }
     .rec-lead:has(.exp-meta) { flex-direction: column; align-items: flex-start; }
     .more-sidebar .more-tile:first-child { grid-column: auto; grid-row: auto; padding: 32px 24px; }
     .more-tile { padding: 0 24px 32px; }

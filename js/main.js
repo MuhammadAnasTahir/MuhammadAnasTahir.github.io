@@ -92,7 +92,7 @@ function moveMarker() {
     if (!link) return;
     const pad = parseFloat(getComputedStyle(link).paddingLeft);
     navMarker.style.setProperty('--mx', link.parentElement.offsetLeft + pad + 'px');
-    navMarker.style.setProperty('--mw', link.offsetWidth - pad * 2);
+    navMarker.style.setProperty('--mw', (link.getBoundingClientRect().width - pad * 2) / 100);
 }
 const markerSizes = new ResizeObserver(moveMarker);
 markerSizes.observe(navLinksEl);
