@@ -22,7 +22,7 @@
     --gold:        #f6c04d;
     --gold-ink:    #2b1d00;
     --gold-text:   #f6c04d;
-    --nav-bg:      rgba(11, 21, 51, 0.92);
+    --nav-bg:      #121f47;
     --error:       #ff9d94;
     --success:     #86e0a4;
 
@@ -62,7 +62,7 @@
     --accent:      #1f4bb0;
     --accent-ink:  #ffffff;
     --gold-text:   #7d5200;
-    --nav-bg:      rgba(241, 245, 253, 0.94);
+    --nav-bg:      #ffffff;
     --error:       #b3261e;
     --success:     #17703a;
 
@@ -150,10 +150,9 @@ a, button, select { touch-action: manipulation; }
     position: fixed;
     inset: 0 0 auto;
     z-index: 100;
-    border-bottom: 1px solid transparent;
-    transition: background-color 0.3s, border-color 0.3s;
+    background-color: var(--nav-bg);
+    border-bottom: 1px solid var(--line-strong);
 }
-.navbar.scrolled { background-color: var(--nav-bg); border-bottom-color: var(--line); }
 
 .nav-container {
     max-width: 1264px;
@@ -223,7 +222,7 @@ a, button, select { touch-action: manipulation; }
 .resume-btn:hover { background: var(--accent); color: var(--accent-ink); }
 .theme-toggle {
     width: 42px;
-    background: var(--bg);
+    background: none;
     border: 1px solid var(--line-strong);
     color: var(--text);
 }
@@ -252,19 +251,19 @@ a, button, select { touch-action: manipulation; }
 
 .hero { position: relative; overflow: clip; }
 
-/* The blocks run edge to edge, dim behind the text, and dissolve toward the
-   nav and the section below, so the wall has no visible outline */
+/* The blocks run edge to edge, faint behind the text and dimmed behind the
+   portrait, and dissolve into the section below */
 .hero-pack {
     position: absolute;
     inset: 0;
     width: 100%; height: 100%;
     -webkit-mask-image:
-        linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.27) 14%, rgba(0, 0, 0, 0.27) 44%, #000 68%),
-        linear-gradient(to bottom, transparent 3%, #000 26%, #000 48%, transparent 90%);
+        linear-gradient(to right, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.11) 12%, rgba(0, 0, 0, 0.11) 46%, rgba(0, 0, 0, 0.58) 68%),
+        linear-gradient(to bottom, #000 48%, transparent 90%);
     -webkit-mask-composite: source-in;
     mask-image:
-        linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.27) 14%, rgba(0, 0, 0, 0.27) 44%, #000 68%),
-        linear-gradient(to bottom, transparent 3%, #000 26%, #000 48%, transparent 90%);
+        linear-gradient(to right, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.11) 12%, rgba(0, 0, 0, 0.11) 46%, rgba(0, 0, 0, 0.58) 68%),
+        linear-gradient(to bottom, #000 48%, transparent 90%);
     mask-composite: intersect;
 }
 
@@ -281,7 +280,7 @@ a, button, select { touch-action: manipulation; }
 }
 .hero-flow-text > * { pointer-events: auto; } /* ...except on real content */
 
-.hero-flow-text { padding: calc(var(--nav-h) + 24px) 32px 48px 0; }
+.hero-flow-text { padding: calc(var(--nav-h) + 44px) 32px 40px 0; }
 
 .hero-flow-name {
     font-size: clamp(2.7rem, 5.6vw, 5rem);
@@ -487,10 +486,20 @@ a, button, select { touch-action: manipulation; }
 ═══════════════════════════════════════ */
 
 #news  { padding: 48px 0 40px; }
-#about { padding-top: 64px; }
-#about .section-title { margin-bottom: 36px; }
-.about-body { padding: 36px 40px 38px; border-radius: var(--radius); background: var(--surface); }
-.about-body p { font-size: 1.2rem; line-height: 1.65; }
+#about { position: relative; isolation: isolate; padding-top: 72px; }
+/* Dims the block wall behind the words, easing off toward the page sides */
+#about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to right, transparent, var(--bg) 16%, var(--bg) 84%, transparent);
+    opacity: 0.86;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 80%, transparent);
+}
+#about .section-title { margin-bottom: 24px; }
+.about-body p { font-size: 1.24rem; line-height: 1.65; }
 .about-body p + p { margin-top: 18px; }
 
 /* ═══════════════════════════════════════
@@ -847,27 +856,26 @@ a, button, select { touch-action: manipulation; }
         flex-direction: column;
         gap: 0;
         padding: 8px 20px 20px;
-        background: var(--bg);
-        border-bottom: 1px solid var(--line);
+        background: var(--nav-bg);
+        border-bottom: 1px solid var(--line-strong);
         visibility: hidden;
         opacity: 0;
         translate: 0 -10px;
         transition: opacity 0.2s, translate 0.35s var(--ease), visibility 0.2s;
     }
     .nav-links.open { visibility: visible; opacity: 1; translate: 0 0; }
-    .navbar:has(.nav-links.open) { background: var(--bg); }
     .nav-link { padding: 13px 0; font-size: 1.12rem; }
     .nav-link.active { color: var(--accent); }
     .nav-marker { display: none; }
 
     .hero-pack {
         height: 470px;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 30%, #000 55%, transparent 98%);
-        mask-image: linear-gradient(to bottom, transparent 6%, #000 30%, #000 55%, transparent 98%);
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.62) 55%, transparent 98%);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.62) 55%, transparent 98%);
     }
     .hero-flow-container { display: block; min-height: 0; }
     .hero-flow-container { display: flex; flex-direction: column; }
-    .hero-flow-image-wrap { order: -1; align-self: center; height: 460px; padding-top: calc(var(--nav-h) + 8px); }
+    .hero-flow-image-wrap { order: -1; align-self: center; height: 476px; padding-top: calc(var(--nav-h) + 24px); }
     .hero-flow-text { padding: 12px 0 16px; width: 100%; }
     .hero-stats-grid { gap: 20px 32px; }
 
@@ -875,8 +883,8 @@ a, button, select { touch-action: manipulation; }
     .news-list .news-card:nth-child(n) { grid-column: auto; }
     .news-image { height: auto; aspect-ratio: 4 / 3; }
     .news-image.news-image--logo { aspect-ratio: auto; }
-    .about-body { padding: 26px 24px 28px; }
-    .about-body p { font-size: 1.1rem; }
+    .about-body p { font-size: 1.12rem; }
+    #about::before { background: var(--bg); }
     .exp-tiles, .more-grid { grid-template-columns: 1fr; }
     .rec-lead:has(.exp-meta) { flex-direction: column; align-items: flex-start; }
     .more-sidebar .more-tile:first-child { grid-column: auto; grid-row: auto; padding: 32px 24px; }

@@ -165,17 +165,6 @@ requestAnimationFrame(() => {
 
 
 /* ═══════════════════════════════════════
-   NAVBAR: clear at the top of the page, solid once content is under it
-═══════════════════════════════════════ */
-
-const navbar = document.getElementById('navbar');
-const topSentinel = document.createElement('div');
-topSentinel.style.cssText = 'position:absolute;top:0;height:16px;width:1px;pointer-events:none';
-document.body.prepend(topSentinel);
-new IntersectionObserver(([e]) => navbar.classList.toggle('scrolled', !e.isIntersecting)).observe(topSentinel);
-
-
-/* ═══════════════════════════════════════
    SEE MORE EXPERIENCES
 ═══════════════════════════════════════ */
 
